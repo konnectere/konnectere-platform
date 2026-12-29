@@ -1,5 +1,5 @@
 {
-  "name": "@josepanz/konnectere-e2e-kit",
+  "name": "@konnectere/konnectere-e2e-kit",
   "version": "1.16.0",
   "description": "Kit de e2e con Playwright para Konnectere: sesión sin IdP, page objects del shell, mocks de API, diagnóstico y a11y básica",
   "license": "MIT",
@@ -34,8 +34,8 @@
     }
   },
   "devDependencies": {
-    "@josepanz/konnectere-eslint-config": "workspace:*",
-    "@josepanz/konnectere-tsconfig": "workspace:*",
+    "@konnectere/konnectere-eslint-config": "workspace:*",
+    "@konnectere/konnectere-tsconfig": "workspace:*",
     "@playwright/test": "1.66.0",
     "@types/node": "24.10.1",
     "@vitest/coverage-v8": "5.1.2",
@@ -49,7 +49,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/josepanz/konnectere-platform.git",
+    "url": "git+https://github.com/konnectere/konnectere-platform.git",
     "directory": "packages/e2e-kit"
   }
 }

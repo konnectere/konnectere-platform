@@ -1,5 +1,5 @@
 {
-  "name": "@josepanz/konnectere-contracts",
+  "name": "@konnectere/konnectere-contracts",
   "version": "1.16.0",
   "description": "Contrato KonnectereModule, tipos de sesión/permisos, cliente HTTP y errores RFC 9457",
   "license": "MIT",
@@ -30,8 +30,8 @@
     "react-router": "^8.5.0"
   },
   "devDependencies": {
-    "@josepanz/konnectere-eslint-config": "workspace:*",
-    "@josepanz/konnectere-tsconfig": "workspace:*",
+    "@konnectere/konnectere-eslint-config": "workspace:*",
+    "@konnectere/konnectere-tsconfig": "workspace:*",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "react-router": "8.5.4",
@@ -44,7 +44,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/josepanz/konnectere-platform.git",
+    "url": "git+https://github.com/konnectere/konnectere-platform.git",
     "directory": "packages/contracts"
   }
 }

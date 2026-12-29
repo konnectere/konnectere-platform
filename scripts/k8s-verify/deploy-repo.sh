@@ -9,7 +9,7 @@ script="$(yq -r '.jobs.deploy.steps[] | select(.name == "Fijar imagen y aplicar"
 script="$(printf '%s\n' "$script" | sed \
   -e "s|\${{ *inputs\.ref *}}|${ref}|g" \
   -e "s|\${{ *inputs\.version *}}|${version}|g" \
-  -e "s|\${{ *github\.repository *}}|josepanz/${name}|g" \
+  -e "s|\${{ *github\.repository *}}|konnectere/${name}|g" \
   -e "s|\${{ *github\.event\.repository\.name *}}|${name}|g")"
 if printf '%s' "$script" | grep -q '\${{'; then echo "Quedaron expresiones sin resolver:"; printf '%s\n' "$script" | grep '\${{'; exit 1; fi
 echo "----- paso de deploy.yml de $name -----"; printf '%s\n' "$script"; echo "---------------------------------------"

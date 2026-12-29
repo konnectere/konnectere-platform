@@ -90,7 +90,7 @@ node <ruta-platform>/scripts/sync-templates.mjs <ruta-repo> --kind web --mfe --n
 
 Si hay `[mr]` y `[auto-merge]` a la vez, gana `[mr]`. Detalle en [flujos-scripts.md](./flujos-scripts.md).
 
-**Paso 4.** Probar la decisión sin despachar, en una carpeta con un `package.json` cuyo nombre sea `@josepanz/konnectere-<id>-web`:
+**Paso 4.** Probar la decisión sin despachar, en una carpeta con un `package.json` cuyo nombre sea `@konnectere/konnectere-<id>-web`:
 
 ```bash
 MFE_BRANCH=develop MFE_RELEASED=true MFE_VERSION=1.2.0-beta.1 MFE_MODE=mr \
@@ -108,7 +108,7 @@ MFE_BRANCH=develop MFE_RELEASED=true MFE_VERSION=1.2.0-beta.1 MFE_MODE=mr \
 **Paso 7.** Validar el plan sin tocar nada (no requiere red):
 
 ```bash
-MFE_PACKAGE=@josepanz/konnectere-crm-web MFE_VERSION=1.2.0-next.3 MFE_CHANNEL=next MFE_MODE=auto-merge \
+MFE_PACKAGE=@konnectere/konnectere-crm-web MFE_VERSION=1.2.0-next.3 MFE_CHANNEL=next MFE_MODE=auto-merge \
   node <ruta-platform>/scripts/mfe/bump.mjs --dry-run
 ```
 
@@ -116,7 +116,7 @@ MFE_PACKAGE=@josepanz/konnectere-crm-web MFE_VERSION=1.2.0-next.3 MFE_CHANNEL=ne
 
 ```bash
 gh workflow run mfe-bump.yml -R <owner>/<shell> \
-  -f package=@josepanz/konnectere-crm-web -f version=1.2.0-next.3 -f channel=next -f mode=mr
+  -f package=@konnectere/konnectere-crm-web -f version=1.2.0-next.3 -f channel=next -f mode=mr
 ```
 
 **Paso 9.** Revisar el PR creado hacia la rama destino (`develop`, `qa` o `master`). En `auto-merge`, el workflow espera `verify` (y `e2e` si `ci.yml` define ese job) y mergea con merge commit.
@@ -240,7 +240,7 @@ Escenario: crear `konnectere-crm-web`, registrarlo en el shell y propagar una ve
 6. **Probar la decisión** en el MFE sin despachar (paso 4 de la sección 3.1).
 7. **Abrir el PR de origen** hacia `develop` con `[auto-merge]` en el título. Al mergearlo, el workflow `Release` publica `1.2.0-beta.1` con dist-tag `beta`.
 8. **Propagación**: `mfe-notify` detecta la versión nueva, encuentra la palabra clave y dispara `mfe-release` al shell. `mfe-bump` instala la versión exacta, abre el PR hacia `develop` y, con `auto-merge`, espera `verify` y mergea.
-9. **Verificar el shell**: el alias apunta a `npm:@josepanz/konnectere-crm-web@1.2.0-beta.1`.
+9. **Verificar el shell**: el alias apunta a `npm:@konnectere/konnectere-crm-web@1.2.0-beta.1`.
 10. **Promover a `qa`** con `[mr]` en el PR de origen. El shell abre el PR para revisión; no mergea solo.
 11. **Producción** (`master`, dist-tag `latest`): `[auto-merge]` se degrada a `mr`, siempre con revisión manual.
 12. **Atraso**: si se activa `MFE_DRIFT_REPORT`, el lunes siguiente el reporte mostrará cualquier MFE del shell que quede detrás de su canal.

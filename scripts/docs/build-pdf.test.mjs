@@ -66,10 +66,10 @@ describe('rewriteRepoLinks', () => {
       '[ADR](../adr/0014-x.md) [tpl](../../templates/docker/Dockerfile.bff) [web](https://example.com) [s](#sec-1)';
     const out = rewriteRepoLinks(md, 'docs/guia');
     expect(out).toContain(
-      '(https://github.com/josepanz/konnectere-platform/blob/develop/docs/adr/0014-x.md)',
+      '(https://github.com/konnectere/konnectere-platform/blob/develop/docs/adr/0014-x.md)',
     );
     expect(out).toContain(
-      '(https://github.com/josepanz/konnectere-platform/blob/develop/templates/docker/Dockerfile.bff)',
+      '(https://github.com/konnectere/konnectere-platform/blob/develop/templates/docker/Dockerfile.bff)',
     );
     expect(out).toContain('(https://example.com)');
     expect(out).toContain('(#sec-1)');

@@ -33,7 +33,7 @@ RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
 WORKDIR /app
 COPY host/package.json ./
 RUN --mount=type=secret,id=npm_token \
-    printf '@josepanz:registry=https://npm.pkg.github.com\n' >> /root/.npmrc; \
+    printf '@konnectere:registry=https://npm.pkg.github.com\n' >> /root/.npmrc; \
     if [ -f /run/secrets/npm_token ]; then \
       echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" >> /root/.npmrc; \
     fi; \

@@ -36,7 +36,7 @@ Versión en PDF: `pnpm docs:pdf` genera `docs/guia/guia-implementacion.pdf` a pa
 
 Konnectere es una plataforma genérica de **micro frontends (MFE)** para sistemas internos (ERP, CRM, backoffice). Cada MFE es un paquete npm que exporta un manifest `KonnectereModule` (ver `packages/contracts`); el shell los compone en la navegación y en las rutas. Cada MFE tiene su propio BFF NestJS, y los BFF comparten sesión, permisos y CSRF a través de `packages/bff-kit`.
 
-El ecosistema son **11 repositorios** en GitHub bajo `josepanz`:
+El ecosistema son **11 repositorios** en GitHub bajo la organización `konnectere`:
 
 | Repo                     | Rol                                                                                                        | Tipo | Puerto en desarrollo                                                 |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---- | -------------------------------------------------------------------- |
@@ -52,7 +52,7 @@ El ecosistema son **11 repositorios** en GitHub bajo `josepanz`:
 | `konnectere-content`     | Servicio de comunicaciones (email, SMS, push), plantillas y centro de notificaciones (BFF y API M2M)       | bff  | 3004                                                                 |
 | `konnectere-content-web` | MFE de plantillas, mensajes y difusión                                                                     | mfe  | 5173 (standalone)                                                    |
 
-Los puertos de los BFF son los de su `PORT` en `.env.template`. Las imágenes de shell y BFF se publican en `ghcr.io/josepanz/<repo>`. Las librerías y los MFE se publican como paquete npm (scope `@josepanz`, consumido con alias `@konnectere/*`, ver [ADR 0006](../adr/0006-scope-npm-alias.md)).
+Los puertos de los BFF son los de su `PORT` en `.env.template`. Las imágenes de shell y BFF se publican en `ghcr.io/konnectere/<repo>`. Las librerías y los MFE se publican como paquete npm (scope `@konnectere`, consumido con alias `@konnectere/*`, ver [ADR 0006](../adr/0006-scope-npm-alias.md)).
 
 ```mermaid
 flowchart TB
@@ -148,38 +148,38 @@ Las versiones salen de `package.json` (`engines`, `packageManager`), de `.nvmrc`
 | pnpm                                    | **12.29.0**                                                          | `packageManager` de cada repo                                       | Único gestor de paquetes. Se activa con `corepack enable`                                          |
 | Docker                                  | Docker Engine o Docker Desktop con `docker compose` v2               | `compose/docker-compose.yml`                                        | Infra local (Postgres, Redis, Keycloak, Mailpit) y construcción de imágenes                        |
 | kubectl con kustomize                   | Referencia: `alpine/k8s:1.33.5` (imagen del job de deploy en GitLab) | `templates/gitlab/.gitlab-ci.yml`, job `.deploy`                    | Validar overlays en local. El deploy de GitHub usa `kustomize edit set image` y `kubectl apply -k` |
-| GitHub CLI (`gh`)                       | Autenticada con scope `read:packages`                                | README de `konnectere-platform`                                     | Instalar paquetes privados `@josepanz/*`, crear repos y secrets                                    |
+| GitHub CLI (`gh`)                       | Autenticada con scope `read:packages`                                | README de `konnectere-platform`                                     | Instalar paquetes privados `@konnectere/*`, crear repos y secrets                                  |
 
 ### Versiones estables de referencia
 
 Versiones publicadas en el canal `latest` (rama `master`) al cierre de la fase del motor de reglas de notificación para `content`, `content-web`, `crm-bff`, `auth-bff`, `admin-bff`, el shell y los paquetes de platform; el resto sigue en las de la fase de auditoría (eventos, datos y logs) y, `ui` y las webs no tocadas, en las de la fase de i18n y marca propia. Las ramas `qa` y `develop` de las librerías y los MFE llevan la misma versión; las del shell difieren a propósito (ver [Promoción del shell entre ramas largas](#promoción-del-shell-entre-ramas-largas)): `1.3.0-next.7` en `qa` y `1.3.0-beta.5` en `develop` (todas con admin-web 1.2.0).
 
-| Repo / paquete                                                                                                              | Versión estable      | Novedad relevante                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@josepanz/konnectere-contracts`, `bff-kit`, `eslint-config`, `prettier-config`, `tsconfig`, `commitlint-config` (platform) | 1.13.0 (este cierre) | Auditoría: `DataAuditModule`, `knx-audit`, `@ServiceToService()`, `X-Change-Reason` UTF-8, `FieldDiff.kind` y tipos del contrato de auditoría                             |
-| `@josepanz/konnectere-ui`                                                                                                   | 1.1.0                | i18n (`es`/`en`), `LocaleSwitcher`, `brandFromConfig` y `applyBrand`                                                                                                      |
-| `@josepanz/konnectere-auth-web`                                                                                             | 1.1.0                | Sin provider propio; exporta `authMessages`, `useAuthT`, `authText`                                                                                                       |
-| `@josepanz/konnectere-admin-web`                                                                                            | 1.2.0                | Pantallas de auditoría (eventos, cambios, historial, integridad, rutas lazy), `RecordHistoryButton`. Namespace `admin`; exporta `adminMessages`, `useAdminT`, `adminText` |
-| `@josepanz/konnectere-crm-web`                                                                                              | 1.1.0                | Namespace `crm`; exporta `crmMessages`, `useCrmT`, `crmText`                                                                                                              |
-| `@josepanz/konnectere-content-web`                                                                                          | 1.5.0                | Motor de reglas: Reglas, editor con vista previa y prueba, Ejecuciones. Namespace `content`; exporta `contentMessages`, `useContentT`, `contentText`                      |
-| `konnectere-shell` (imagen `ghcr.io/josepanz/konnectere-shell`)                                                             | 1.5.4                | `BRAND`/`BRAND_URL`, `DEFAULT_LOCALE`, `SUPPORTED_LOCALES`, `I18N_OVERRIDES_URL`; selector de idioma; navegación re-traducible                                            |
-| `konnectere-auth-bff`                                                                                                       | 1.7.1                | Seed con `content:rules.read\|write` en `content-manager`; eventos de seguridad y data-audit de identidad                                                                 |
-| `konnectere-admin-bff`                                                                                                      | 1.4.1                | Centro de auditoría: `/audit/*`, ingest, fuente guardian                                                                                                                  |
-| `konnectere-crm-bff`                                                                                                        | 1.5.1                | Declara y emite eventos `crm.*` por `event_outbox`; data-audit, relay y `PERMISSION_DENIED`                                                                               |
-| `konnectere-content`                                                                                                        | 1.9.1                | Motor de reglas: `events/emit`, `events/definitions`, `/admin/rules`, `/admin/emissions`, reglas por defecto y restore                                                    |
+| Repo / paquete                                                                                                                | Versión estable      | Novedad relevante                                                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@konnectere/konnectere-contracts`, `bff-kit`, `eslint-config`, `prettier-config`, `tsconfig`, `commitlint-config` (platform) | 1.13.0 (este cierre) | Auditoría: `DataAuditModule`, `knx-audit`, `@ServiceToService()`, `X-Change-Reason` UTF-8, `FieldDiff.kind` y tipos del contrato de auditoría                             |
+| `@konnectere/konnectere-ui`                                                                                                   | 1.1.0                | i18n (`es`/`en`), `LocaleSwitcher`, `brandFromConfig` y `applyBrand`                                                                                                      |
+| `@konnectere/konnectere-auth-web`                                                                                             | 1.1.0                | Sin provider propio; exporta `authMessages`, `useAuthT`, `authText`                                                                                                       |
+| `@konnectere/konnectere-admin-web`                                                                                            | 1.2.0                | Pantallas de auditoría (eventos, cambios, historial, integridad, rutas lazy), `RecordHistoryButton`. Namespace `admin`; exporta `adminMessages`, `useAdminT`, `adminText` |
+| `@konnectere/konnectere-crm-web`                                                                                              | 1.1.0                | Namespace `crm`; exporta `crmMessages`, `useCrmT`, `crmText`                                                                                                              |
+| `@konnectere/konnectere-content-web`                                                                                          | 1.5.0                | Motor de reglas: Reglas, editor con vista previa y prueba, Ejecuciones. Namespace `content`; exporta `contentMessages`, `useContentT`, `contentText`                      |
+| `konnectere-shell` (imagen `ghcr.io/konnectere/konnectere-shell`)                                                             | 1.5.4                | `BRAND`/`BRAND_URL`, `DEFAULT_LOCALE`, `SUPPORTED_LOCALES`, `I18N_OVERRIDES_URL`; selector de idioma; navegación re-traducible                                            |
+| `konnectere-auth-bff`                                                                                                         | 1.7.1                | Seed con `content:rules.read\|write` en `content-manager`; eventos de seguridad y data-audit de identidad                                                                 |
+| `konnectere-admin-bff`                                                                                                        | 1.4.1                | Centro de auditoría: `/audit/*`, ingest, fuente guardian                                                                                                                  |
+| `konnectere-crm-bff`                                                                                                          | 1.5.1                | Declara y emite eventos `crm.*` por `event_outbox`; data-audit, relay y `PERMISSION_DENIED`                                                                               |
+| `konnectere-content`                                                                                                          | 1.9.1                | Motor de reglas: `events/emit`, `events/definitions`, `/admin/rules`, `/admin/emissions`, reglas por defecto y restore                                                    |
 
 #### Kit para sistemas nuevos (canal `beta`, rama `develop`)
 
 Todavía sin release estable; se publica en `beta` desde `develop`:
 
-| Repo / paquete                          | Versión en `develop`   | Novedad                                                                                                                                                   |
-| --------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@josepanz/konnectere-bff-kit`          | 1.14.0-beta.3          | `ProxyModule` y plantilla `bff-proxy` (beta.1), subpath `./m2m` con el verificador del core (beta.1), `TelemetryModule` y `./telemetry/register` (beta.3) |
-| `@josepanz/konnectere-contracts`        | 1.14.0-beta.3          | `createPermissionMapper`/`parsePermissionMapConfig` (beta.1)                                                                                              |
-| `@josepanz/konnectere-allinone` (nuevo) | 1.14.0-beta.3          | Host de un solo proceso, bin `knx-allinone`, ejemplos en `packages/allinone/deploy/`                                                                      |
-| `@josepanz/konnectere-e2e-kit` (nuevo)  | 1.14.0-beta.3          | Kit de Playwright; en esta rama además `revealNavItem`, credenciales `undefined` ignoradas y `E2E_PORT`/`E2E_REMOTE_PORT`                                 |
-| Scripts de platform                     | 1.14.0-beta.1 a beta.3 | `knx:new` (wizard), `knx:config`, `knx:brand import` (beta.1), `knx:crud` (beta.2)                                                                        |
-| `konnectere-auth-bff`                   | 1.8.0-beta.2           | Preset `guardian`, `PERMISSIONS_MAP`, `createApp` para `allinone`, refresh M2M para el BFF proxy                                                          |
+| Repo / paquete                            | Versión en `develop`   | Novedad                                                                                                                                                   |
+| ----------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@konnectere/konnectere-bff-kit`          | 1.14.0-beta.3          | `ProxyModule` y plantilla `bff-proxy` (beta.1), subpath `./m2m` con el verificador del core (beta.1), `TelemetryModule` y `./telemetry/register` (beta.3) |
+| `@konnectere/konnectere-contracts`        | 1.14.0-beta.3          | `createPermissionMapper`/`parsePermissionMapConfig` (beta.1)                                                                                              |
+| `@konnectere/konnectere-allinone` (nuevo) | 1.14.0-beta.3          | Host de un solo proceso, bin `knx-allinone`, ejemplos en `packages/allinone/deploy/`                                                                      |
+| `@konnectere/konnectere-e2e-kit` (nuevo)  | 1.14.0-beta.3          | Kit de Playwright; en esta rama además `revealNavItem`, credenciales `undefined` ignoradas y `E2E_PORT`/`E2E_REMOTE_PORT`                                 |
+| Scripts de platform                       | 1.14.0-beta.1 a beta.3 | `knx:new` (wizard), `knx:config`, `knx:brand import` (beta.1), `knx:crud` (beta.2)                                                                        |
+| `konnectere-auth-bff`                     | 1.8.0-beta.2           | Preset `guardian`, `PERMISSIONS_MAP`, `createApp` para `allinone`, refresh M2M para el BFF proxy                                                          |
 
 El shell instala `content-web` 1.5.0 en sus tres ramas: `master` 1.5.4 (canal `latest`), `qa` 1.3.0-next.9 (`next`) y `develop` 1.3.0-beta.7 (`beta`). Los BFF con imagen (`auth-bff`, `admin-bff`, `crm-bff`, `content`) y el shell invalidan a diario la capa `apk upgrade` con `OS_PATCH_EPOCH` para que Trivy image vea los parches del SO publicados después de la imagen base.
 
@@ -207,7 +207,7 @@ Clonar los 11 repos en una misma carpeta:
 ```bash
 mkdir konnectere && cd konnectere
 for r in platform ui shell auth-web auth-bff admin-web admin-bff crm-web crm-bff content content-web; do
-  gh repo clone josepanz/konnectere-$r
+  gh repo clone konnectere/konnectere-$r
 done
 ```
 
@@ -322,12 +322,12 @@ node konnectere-platform/scripts/sync-templates.mjs ../konnectere-inventory-bff 
 1. Crear el repo en GitHub, cargar el secret de paquetes y habilitar la seguridad:
 
    ```bash
-   gh repo create josepanz/konnectere-inventory-bff --private --source . --description "..."
-   printf '%s' "$(gh auth token)" | gh secret set PACKAGES_TOKEN -R josepanz/konnectere-inventory-bff
+   gh repo create konnectere/konnectere-inventory-bff --private --source . --description "..."
+   printf '%s' "$(gh auth token)" | gh secret set PACKAGES_TOKEN -R konnectere/konnectere-inventory-bff
    node konnectere-platform/scripts/enable-security-features.mjs konnectere-inventory-bff
    ```
 
-   Detalle en [Onboarding de un repo nuevo](https://github.com/josepanz/konnectere-platform#onboarding-de-un-repo-nuevo).
+   Detalle en [Onboarding de un repo nuevo](https://github.com/konnectere/konnectere-platform#onboarding-de-un-repo-nuevo).
 
 2. Implementar el BFF con `@konnectere/bff-kit`: `SessionModule.forRoot(sessionOptionsFromEnv())`, `SessionGuard`, `@RequirePermissions(...)`, `ProblemDetailsFilter` y `RequestIdMiddleware`.
 3. Definir los permisos `<modulo>:<recurso>.<accion>` en el proveedor de identidad o en la base de `auth-bff`.
@@ -342,7 +342,7 @@ Un MFE nuevo es un repo `konnectere-<mod>-web` (UI) y, si tiene datos propios, s
 ### 1. Crear el repo y sincronizar plantillas
 
 ```bash
-gh repo create josepanz/konnectere-inventory-web --private --description "MFE de inventario"
+gh repo create konnectere/konnectere-inventory-web --private --description "MFE de inventario"
 node konnectere-platform/scripts/sync-templates.mjs ../konnectere-inventory-web --kind web --mfe
 ```
 
@@ -350,11 +350,11 @@ Para una librería compartida en vez de una app, usar `--kind lib --mfe`. El scr
 
 ### 2. Package y manifest
 
-El `package.json` del MFE publica el paquete con scope `@josepanz` y exporta el módulo:
+El `package.json` del MFE publica el paquete con scope `@konnectere` y exporta el módulo:
 
 ```json
 {
-  "name": "@josepanz/konnectere-inventory-web",
+  "name": "@konnectere/konnectere-inventory-web",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -423,7 +423,7 @@ export const registeredModules: readonly KonnectereModule[] = [
 ];
 ```
 
-El CLI también mantiene las fuentes de Tailwind de cada MFE (`mfe:sources`). Sus comandos son `pnpm mfe:add|remove|list|sync-channel` (`scripts/mfe/cli.mjs`). El argumento es el **id del módulo**: `inventory` instala `@konnectere/inventory-web`, que sale de `@josepanz/konnectere-inventory-web`.
+El CLI también mantiene las fuentes de Tailwind de cada MFE (`mfe:sources`). Sus comandos son `pnpm mfe:add|remove|list|sync-channel` (`scripts/mfe/cli.mjs`). El argumento es el **id del módulo**: `inventory` instala `@konnectere/inventory-web`, que sale de `@konnectere/konnectere-inventory-web`.
 
 Dos formas de registrar, según el caso:
 
@@ -511,7 +511,7 @@ Fallar en la marca o en los overrides nunca impide el arranque: se registra en c
 | `I18N_OVERRIDES_URL`                                                        | —                                                  | URL de un JSON `{ idioma: { namespace: { clave: texto } } }`                                       |
 | `CSP_EXTRA_ORIGINS`                                                         | —                                                  | Si los JSON, el logo o la fuente están en otro origen, agregarlo aquí                              |
 
-El contenedor publica `/etc/knx/branding/brand.json` y `/etc/knx/branding/i18n-overrides.json` como `/config/brand.json` y `/config/i18n-overrides.json`. En k8s los monta el ConfigMap **opcional** `konnectere-shell-branding` (ejemplos en `k8s/examples/branding/` del shell). Detalle en la [guía de configuración del shell](https://github.com/josepanz/konnectere-shell/blob/develop/docs/guide/configuracion.md).
+El contenedor publica `/etc/knx/branding/brand.json` y `/etc/knx/branding/i18n-overrides.json` como `/config/brand.json` y `/config/i18n-overrides.json`. En k8s los monta el ConfigMap **opcional** `konnectere-shell-branding` (ejemplos en `k8s/examples/branding/` del shell). Detalle en la [guía de configuración del shell](https://github.com/konnectere/konnectere-shell/blob/develop/docs/guide/configuracion.md).
 
 ### Paso a paso: marca y textos propios de una organización
 
@@ -717,7 +717,7 @@ sequenceDiagram
 
 Si el MFE no está registrado en el shell, `mfe-bump` falla con un mensaje: hay que correr `pnpm mfe:add` primero.
 
-Reporte de atraso (apagado por defecto): en el shell, `gh variable set MFE_DRIFT_REPORT -b true -R josepanz/konnectere-shell`. `mfe-drift-report.yml` corre los lunes, compara la versión instalada con el dist-tag del canal de cada rama y mantiene un issue `mfe-drift`.
+Reporte de atraso (apagado por defecto): en el shell, `gh variable set MFE_DRIFT_REPORT -b true -R konnectere/konnectere-shell`. `mfe-drift-report.yml` corre los lunes, compara la versión instalada con el dist-tag del canal de cada rama y mantiene un issue `mfe-drift`.
 
 ---
 
@@ -735,7 +735,7 @@ Los workflows son plantillas de `templates/github/workflows/`. Cada repo copia l
 | `security.yml`                    | `workflow_call`                                           | `scan` (gitleaks, Trivy `fs`, jscpd), `codeql`, `dependency-review`, `sonarcloud`. Ver [Seguridad en CI](#seguridad-en-ci-job-security-y-toggles)                                                                         |
 | `release-app.yml` (apps y BFF)    | `push` a `master`, `qa`, `develop`                        | `release` (semantic-release), `docker` (reutilizable), `deploy` (reutilizable)                                                                                                                                            |
 | `release-lib.yml` (librerías)     | `push`                                                    | `release` (semantic-release y publicación del paquete)                                                                                                                                                                    |
-| `docker.yml`                      | `workflow_call`                                           | `image`: construir, escanear con Trivy antes del push, publicar en `ghcr.io/josepanz/<repo>`. Con migraciones, también `<repo>-migrate`                                                                                   |
+| `docker.yml`                      | `workflow_call`                                           | `image`: construir, escanear con Trivy antes del push, publicar en `ghcr.io/konnectere/<repo>`. Con migraciones, también `<repo>-migrate`                                                                                 |
 | `deploy.yml`                      | `workflow_call` y `workflow_dispatch`                     | `deploy`: verifica credenciales, prepara kubeconfig, fija la imagen con `kustomize edit set image` y aplica. Con migraciones, borra el Job anterior, lo aplica y espera `Complete` antes del rollout                      |
 | `mfe-notify.yml`                  | `workflow_run` del workflow Release (MFE)                 | `notify`: detecta versión nueva y notifica al shell                                                                                                                                                                       |
 | `mfe-bump.yml` (shell)            | `repository_dispatch` `mfe-release` y `workflow_dispatch` | `bump`: instala el MFE y abre PR o auto-merge                                                                                                                                                                             |
@@ -757,7 +757,7 @@ Los workflows de `konnectere-platform` son `ci.yml`, `release.yml`, `security.ym
 
 | Nombre                                                                                     | Tipo               | Uso                                                                        |
 | ------------------------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------------------------- |
-| `PACKAGES_TOKEN`                                                                           | secret             | PAT con `read:packages` para instalar `@josepanz/*` en CI                  |
+| `PACKAGES_TOKEN`                                                                           | secret             | PAT con `read:packages` para instalar `@konnectere/*` en CI                |
 | `AUTOMERGE_TOKEN`                                                                          | secret (opcional)  | Permite que el auto-merge de Dependabot dispare el release                 |
 | `KUBE_CONFIG_B64`                                                                          | secret             | Kubeconfig en base64 para `deploy`. Si falta, el job se omite con un aviso |
 | `SONAR_TOKEN`, `SONAR_ORG`                                                                 | secret y variable  | SonarCloud (toggle `SECURITY_SONAR`)                                       |
@@ -828,7 +828,7 @@ Corre en cualquier visibilidad y falla ante hallazgos:
 - **gitleaks** `8.30.1`: historial completo en `push` y rango `base..head` en PR. Binario oficial con sha256 fijado. Config en `.gitleaks.toml`.
 - **Trivy** `fs` (vulnerabilidades del lockfile, misconfig de Dockerfile, k8s y compose, y secretos) con `--severity HIGH,CRITICAL --ignore-unfixed --exit-code 1`. En `docker.yml`, `image` escanea la imagen construida **antes** del push: si hay hallazgos no se publica nada. Excepciones en `.trivyignore`.
 - **jscpd** `5.4.3`: duplicación con umbral 5 % según `.jscpd.json`.
-- **ESLint** con `@josepanz/konnectere-eslint-config` (SonarJS, complejidad 15, `max-depth` 4, `max-params` 4, `max-lines-per-function` 80, `max-lines` 400).
+- **ESLint** con `@konnectere/konnectere-eslint-config` (SonarJS, complejidad 15, `max-depth` 4, `max-params` 4, `max-lines-per-function` 80, `max-lines` 400).
 
 ### Toggles (gratis solo en repos públicos)
 
@@ -845,12 +845,12 @@ Cada job corre si `github.event.repository.private == false` **o** si la variabl
 Encender un toggle en un repo privado con GHAS:
 
 ```bash
-gh variable set SECURITY_CODEQL --body true -R josepanz/<repo>
-gh variable set SECURITY_DEPENDENCY_REVIEW --body true -R josepanz/<repo>
-gh variable set SECURITY_SARIF_UPLOAD --body true -R josepanz/<repo>
-gh variable set SECURITY_SONAR --body true -R josepanz/<repo>
-gh variable set SONAR_ORG --body <organizacion> -R josepanz/<repo>
-printf '%s' "<token>" | gh secret set SONAR_TOKEN -R josepanz/<repo>
+gh variable set SECURITY_CODEQL --body true -R konnectere/<repo>
+gh variable set SECURITY_DEPENDENCY_REVIEW --body true -R konnectere/<repo>
+gh variable set SECURITY_SARIF_UPLOAD --body true -R konnectere/<repo>
+gh variable set SECURITY_SONAR --body true -R konnectere/<repo>
+gh variable set SONAR_ORG --body <organizacion> -R konnectere/<repo>
+printf '%s' "<token>" | gh secret set SONAR_TOKEN -R konnectere/<repo>
 ```
 
 Cambiar la visibilidad de un repo no requiere tocar el CI: los toggles siguen a `private`.
@@ -863,7 +863,7 @@ Stage `security`: gitleaks (imagen oficial), `trivy:fs` y `jscpd` siempre. `triv
 
 - CI corre `pnpm audit --audit-level=high --prod=false`. Un advisory sin fix se ignora de forma justificada con `auditConfig.ignoreGhsas` (ver `templates/docs/SECURITY.md`).
 - `pnpm-workspace.yaml` de los BFF fuerza `overrides: { effect: '>=3.22.1 <4' }` por GHSA-7589-6fvf-x4pw.
-- Dependabot es semanal, apunta a `develop` y agrupa minor y patch. Ignora `@josepanz/*` y `@konnectere/*`. Ver [ADR 0012](../adr/0012-cadena-de-suministro.md).
+- Dependabot es semanal, apunta a `develop` y agrupa minor y patch. Ignora `@konnectere/*` y `@konnectere/*`. Ver [ADR 0012](../adr/0012-cadena-de-suministro.md).
 
 ---
 
@@ -883,8 +883,8 @@ Multi-stage con Node 24 alpine y pnpm 12.29.0. Targets:
 Build de cada imagen:
 
 ```bash
-docker build --target runtime -t ghcr.io/josepanz/konnectere-crm-bff:dev .
-docker build --target migrate -t ghcr.io/josepanz/konnectere-crm-bff-migrate:dev .
+docker build --target runtime -t ghcr.io/konnectere/konnectere-crm-bff:dev .
+docker build --target migrate -t ghcr.io/konnectere/konnectere-crm-bff-migrate:dev .
 ```
 
 Los paquetes privados entran por BuildKit como secret `npm_token` (`--secret id=npm_token,env=NODE_AUTH_TOKEN`), nunca como `ARG`.
@@ -1029,7 +1029,7 @@ La sesión expone solo `provider` (id de la instancia) y `authMethod` (`oidc` o 
 
 ## Mensajería y notificaciones (content)
 
-`konnectere-content` es el servicio de mensajería del ecosistema y `konnectere-content-web` su MFE de administración. Esta sección resume qué hacen, cómo se integran los demás BFF y el shell, y qué hay que configurar. El detalle de cada endpoint, variable y pantalla está en la guía de cada repo ([content](https://github.com/josepanz/konnectere-content/tree/develop/docs/guide), [content-web](https://github.com/josepanz/konnectere-content-web/tree/develop/docs/guide)).
+`konnectere-content` es el servicio de mensajería del ecosistema y `konnectere-content-web` su MFE de administración. Esta sección resume qué hacen, cómo se integran los demás BFF y el shell, y qué hay que configurar. El detalle de cada endpoint, variable y pantalla está en la guía de cada repo ([content](https://github.com/konnectere/konnectere-content/tree/develop/docs/guide), [content-web](https://github.com/konnectere/konnectere-content-web/tree/develop/docs/guide)).
 
 ### Capacidades
 
@@ -1102,7 +1102,7 @@ Para un backoffice web alcanza con `PUSH_PROVIDERS=webpush` y el par `VAPID_PUBL
 
 Antes, cada BFF decidía a mano a quién avisar, por qué canal y con qué texto. Con el motor de reglas **el productor emite y la regla decide**: el BFF sólo informa "pasó esto" (un evento del catálogo con su contexto) y `konnectere-content` resuelve **a quién** avisar, **por qué canales**, **con qué texto** y **a qué pantalla** llevar, según reglas que un operador configura en content-web sin tocar código ni desplegar. El productor nunca elige destinatarios: un `emit` que manda `userIds` se rechaza con 400.
 
-Piezas: el **evento** (`EventDefinition`: clave, `source`, `contextSchema`, canales por defecto), la **regla** (`NotificationRule`: condiciones, destinatarios, canales, contenido, acción y throttle; hasta 50 por evento) y la **emisión** (`EventEmission`: ledger de cada `emit`, con retención). El detalle de contrato vive en [`reglas.md` de content](https://github.com/josepanz/konnectere-content/blob/develop/docs/guide/reglas.md), las pantallas en [`pantallas.md` de content-web](https://github.com/josepanz/konnectere-content-web/blob/develop/docs/guide/pantallas.md) y la adopción en [`implementacion.md` §8 de crm-bff](https://github.com/josepanz/konnectere-crm-bff/blob/develop/docs/guide/implementacion.md).
+Piezas: el **evento** (`EventDefinition`: clave, `source`, `contextSchema`, canales por defecto), la **regla** (`NotificationRule`: condiciones, destinatarios, canales, contenido, acción y throttle; hasta 50 por evento) y la **emisión** (`EventEmission`: ledger de cada `emit`, con retención). El detalle de contrato vive en [`reglas.md` de content](https://github.com/konnectere/konnectere-content/blob/develop/docs/guide/reglas.md), las pantallas en [`pantallas.md` de content-web](https://github.com/konnectere/konnectere-content-web/blob/develop/docs/guide/pantallas.md) y la adopción en [`implementacion.md` §8 de crm-bff](https://github.com/konnectere/konnectere-crm-bff/blob/develop/docs/guide/implementacion.md).
 
 ### Flujo de punta a punta
 
@@ -1284,7 +1284,7 @@ Están en el realm de Keycloak del compose (rol `content-manager`; `platform:adm
 | La emisión se queda en `QUEUED`                 | El job no corre: `BROADCAST_SCHEDULER_ENABLED=false`, motor apagado o lock tomado por otra réplica | Habilitar el scheduler; el job reencola lo colgado tras `BROADCAST_STUCK_MINUTES`          |
 | `FAILED` y reintento con la misma clave         | Un `FAILED` queda guardado y se devuelve igual                                                     | Corregir la causa y reemitir con otra `Idempotency-Key`                                    |
 
-Tabla completa en la sección J del [troubleshooting de content](https://github.com/josepanz/konnectere-content/blob/develop/docs/guide/troubleshooting.md).
+Tabla completa en la sección J del [troubleshooting de content](https://github.com/konnectere/konnectere-content/blob/develop/docs/guide/troubleshooting.md).
 
 ---
 
@@ -1600,45 +1600,45 @@ Top 10 cubierta por tests está en [bff-proxy.md §7](../guide/bff-proxy.md) y e
 
 Los 11 repos tienen su guía técnica en `docs/guide/`, presente en las ramas develop, qa y master.
 
-| Repo                     | Guía                                                                                                                                                                                              | Ramas                |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| `konnectere-platform`    | [`docs/guia/guia-implementacion.md`](./guia-implementacion.md) (esta guía), [`docs/guide`](../guide/README.md) (scripts, paquetes y kit para sistemas nuevos) y [`docs/adr`](../adr)              | develop, qa y master |
-| `konnectere-shell`       | [docs/guide](https://github.com/josepanz/konnectere-shell/tree/develop/docs/guide): pantallas, configuración (incluye marca e idioma), implementación, MFE y CLI `mfe:*`                          | develop, qa y master |
-| `konnectere-crm-web`     | [docs/guide](https://github.com/josepanz/konnectere-crm-web/tree/develop/docs/guide): pantallas e implementación                                                                                  | develop, qa y master |
-| `konnectere-content-web` | [docs/guide](https://github.com/josepanz/konnectere-content-web/tree/develop/docs/guide): pantallas, componentes para el shell e implementación                                                   | develop, qa y master |
-| `konnectere-admin-web`   | [docs/guide](https://github.com/josepanz/konnectere-admin-web/tree/develop/docs/guide): pantallas de usuarios, roles y permisos                                                                   | develop, qa y master |
-| `konnectere-auth-web`    | [docs/guide](https://github.com/josepanz/konnectere-auth-web/tree/develop/docs/guide): sesión, componentes y guardas de permisos                                                                  | develop, qa y master |
-| `konnectere-auth-bff`    | [docs/guide](https://github.com/josepanz/konnectere-auth-bff/tree/develop/docs/guide): endpoints, proveedores OIDC, configuración e implementación                                                | develop, qa y master |
-| `konnectere-admin-bff`   | [docs/guide](https://github.com/josepanz/konnectere-admin-bff/tree/develop/docs/guide): endpoints, configuración e implementación                                                                 | develop, qa y master |
-| `konnectere-crm-bff`     | [docs/guide](https://github.com/josepanz/konnectere-crm-bff/tree/develop/docs/guide): endpoints, configuración, implementación y diagramas                                                        | develop, qa y master |
-| `konnectere-content`     | [docs/guide](https://github.com/josepanz/konnectere-content/tree/develop/docs/guide): endpoints, configuración, implementación y diagramas                                                        | develop, qa y master |
-| `konnectere-ui`          | [docs/guide](https://github.com/josepanz/konnectere-ui/tree/develop/docs/guide): componentes, tema y marcas, i18n y marca desde configuración (`i18n-marca.md`), implementación y troubleshooting | develop, qa y master |
+| Repo                     | Guía                                                                                                                                                                                                | Ramas                |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `konnectere-platform`    | [`docs/guia/guia-implementacion.md`](./guia-implementacion.md) (esta guía), [`docs/guide`](../guide/README.md) (scripts, paquetes y kit para sistemas nuevos) y [`docs/adr`](../adr)                | develop, qa y master |
+| `konnectere-shell`       | [docs/guide](https://github.com/konnectere/konnectere-shell/tree/develop/docs/guide): pantallas, configuración (incluye marca e idioma), implementación, MFE y CLI `mfe:*`                          | develop, qa y master |
+| `konnectere-crm-web`     | [docs/guide](https://github.com/konnectere/konnectere-crm-web/tree/develop/docs/guide): pantallas e implementación                                                                                  | develop, qa y master |
+| `konnectere-content-web` | [docs/guide](https://github.com/konnectere/konnectere-content-web/tree/develop/docs/guide): pantallas, componentes para el shell e implementación                                                   | develop, qa y master |
+| `konnectere-admin-web`   | [docs/guide](https://github.com/konnectere/konnectere-admin-web/tree/develop/docs/guide): pantallas de usuarios, roles y permisos                                                                   | develop, qa y master |
+| `konnectere-auth-web`    | [docs/guide](https://github.com/konnectere/konnectere-auth-web/tree/develop/docs/guide): sesión, componentes y guardas de permisos                                                                  | develop, qa y master |
+| `konnectere-auth-bff`    | [docs/guide](https://github.com/konnectere/konnectere-auth-bff/tree/develop/docs/guide): endpoints, proveedores OIDC, configuración e implementación                                                | develop, qa y master |
+| `konnectere-admin-bff`   | [docs/guide](https://github.com/konnectere/konnectere-admin-bff/tree/develop/docs/guide): endpoints, configuración e implementación                                                                 | develop, qa y master |
+| `konnectere-crm-bff`     | [docs/guide](https://github.com/konnectere/konnectere-crm-bff/tree/develop/docs/guide): endpoints, configuración, implementación y diagramas                                                        | develop, qa y master |
+| `konnectere-content`     | [docs/guide](https://github.com/konnectere/konnectere-content/tree/develop/docs/guide): endpoints, configuración, implementación y diagramas                                                        | develop, qa y master |
+| `konnectere-ui`          | [docs/guide](https://github.com/konnectere/konnectere-ui/tree/develop/docs/guide): componentes, tema y marcas, i18n y marca desde configuración (`i18n-marca.md`), implementación y troubleshooting | develop, qa y master |
 
 ---
 
 ## Resolución de problemas
 
-| Síntoma                                                                | Causa probable                                                                                                                                       | Solución                                                                                                                                               |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm install` pide autenticación o falla con 401/403 en `@josepanz/*` | Falta el token de GitHub Packages                                                                                                                    | Usar `env "npm_config_//npm.pkg.github.com/:_authToken=$(gh auth token)" pnpm install`. El token debe tener `read:packages`. No escribirlo en `.npmrc` |
-| `prepare: husky` falla en la imagen de GitLab                          | La imagen alpine no tiene git                                                                                                                        | La plantilla ya define `HUSKY: '0'`                                                                                                                    |
-| El primer push de un paquete devuelve `409`                            | `master`, `qa` y `develop` publican a la vez                                                                                                         | Pushear `master` primero y `qa` y `develop` después                                                                                                    |
-| `gh secret set` o `gh variable set` fallan por permisos                | Token sin los scopes necesarios                                                                                                                      | Renovar con `gh auth refresh -s <scope>`                                                                                                               |
-| `apply-rulesets.mjs` responde 403                                      | El plan Free no permite rulesets en repos privados                                                                                                   | El script lo informa y sale con 0. Aplicar cuando haya plan Pro                                                                                        |
-| El job `security` no sube SARIF ni corre CodeQL en un repo privado     | Falta GHAS o el toggle                                                                                                                               | Ver [Seguridad en CI](#seguridad-en-ci-job-security-y-toggles). Encender con `gh variable set`                                                         |
-| `mfe-bump` falla diciendo que el MFE no está registrado                | El MFE no está en el registro del shell                                                                                                              | Correr `pnpm mfe:add <id>` en el shell                                                                                                                 |
-| Los workflows no arrancan tras el primer push                          | Actions deshabilitado en el repo                                                                                                                     | `enable-security-features.mjs` lo habilita                                                                                                             |
-| El Job de migración falla en el deploy                                 | Migraciones fallidas o `DATABASE_URL` incorrecto                                                                                                     | Revisar los logs del Job. El deploy no actualiza el Deployment mientras el Job no esté `Complete`                                                      |
-| El Job de migración no se puede reaplicar                              | `spec.template` de un Job es inmutable                                                                                                               | `deploy.yml` lo borra antes de aplicar. Hacerlo a mano con `kubectl delete job`                                                                        |
-| `konnectere_content` no existe tras levantar compose                   | El init de Postgres solo corre con volumen nuevo                                                                                                     | `CREATE DATABASE konnectere_content` dentro del contenedor                                                                                             |
-| `pnpm` avisa de `engines` (Node 22 en lugar de 24)                     | Versión local de Node                                                                                                                                | `nvm use` con Node 24 (`.nvmrc`)                                                                                                                       |
-| `mfe-drift-report` no crea issue                                       | Variable apagada                                                                                                                                     | `gh variable set MFE_DRIFT_REPORT -b true -R josepanz/konnectere-shell`                                                                                |
-| `trivy:image` bloquea el deploy                                        | Vulnerabilidad HIGH o CRITICAL con fix en la imagen                                                                                                  | Actualizar la base o la dependencia. Excepciones justificadas en `.trivyignore`                                                                        |
-| La marca no se aplica y la consola dice `[shell] marca inválida`       | El JSON no pasa `brandFromConfig` (id no kebab-case, color con `;` o `url(`, URL `http:`), o `BRAND_URL` dio HTTP distinto de 2xx o tardó más de 5 s | Leer `issues` en el error de consola, corregir el JSON y reiniciar el pod. Mientras tanto el shell usa la marca por defecto                            |
-| La marca o los overrides funcionan en local pero no en el cluster      | El JSON, el logo o la fuente están en otro origen y la CSP los bloquea                                                                               | Agregar el origen a `CSP_EXTRA_ORIGINS` del shell                                                                                                      |
-| Un override no se ve en pantalla                                       | Namespace o clave incorrectos, o el JSON no tiene la forma `{ idioma: { namespace: { clave: texto } } }`                                             | Revisar la clave en el catálogo del paquete; el shell lista en consola (`console.warn`) las entradas ignoradas                                         |
-| El menú de un MFE no cambia de idioma ni acepta overrides              | El namespace de sus textos no coincide con el `id` del módulo, o el label no sale de su catálogo                                                     | Registrar el catálogo con `defineMessages('<id>', ...)` y armar el label con `xxxText`                                                                 |
-| Un servicio responde 401 a sus pares del ecosistema                    | La cookie o la clave M2M no coincide con la de `auth-bff` o con `SERVICE_API_KEYS`                                                                   | Usar la misma `SESSION_STRATEGY` y `SESSION_JWT_KEYS`, y la clave cuyo hash está en `SERVICE_API_KEYS`                                                 |
+| Síntoma                                                                  | Causa probable                                                                                                                                       | Solución                                                                                                                                               |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm install` pide autenticación o falla con 401/403 en `@konnectere/*` | Falta el token de GitHub Packages                                                                                                                    | Usar `env "npm_config_//npm.pkg.github.com/:_authToken=$(gh auth token)" pnpm install`. El token debe tener `read:packages`. No escribirlo en `.npmrc` |
+| `prepare: husky` falla en la imagen de GitLab                            | La imagen alpine no tiene git                                                                                                                        | La plantilla ya define `HUSKY: '0'`                                                                                                                    |
+| El primer push de un paquete devuelve `409`                              | `master`, `qa` y `develop` publican a la vez                                                                                                         | Pushear `master` primero y `qa` y `develop` después                                                                                                    |
+| `gh secret set` o `gh variable set` fallan por permisos                  | Token sin los scopes necesarios                                                                                                                      | Renovar con `gh auth refresh -s <scope>`                                                                                                               |
+| `apply-rulesets.mjs` responde 403                                        | El plan Free no permite rulesets en repos privados                                                                                                   | El script lo informa y sale con 0. Aplicar cuando haya plan Pro                                                                                        |
+| El job `security` no sube SARIF ni corre CodeQL en un repo privado       | Falta GHAS o el toggle                                                                                                                               | Ver [Seguridad en CI](#seguridad-en-ci-job-security-y-toggles). Encender con `gh variable set`                                                         |
+| `mfe-bump` falla diciendo que el MFE no está registrado                  | El MFE no está en el registro del shell                                                                                                              | Correr `pnpm mfe:add <id>` en el shell                                                                                                                 |
+| Los workflows no arrancan tras el primer push                            | Actions deshabilitado en el repo                                                                                                                     | `enable-security-features.mjs` lo habilita                                                                                                             |
+| El Job de migración falla en el deploy                                   | Migraciones fallidas o `DATABASE_URL` incorrecto                                                                                                     | Revisar los logs del Job. El deploy no actualiza el Deployment mientras el Job no esté `Complete`                                                      |
+| El Job de migración no se puede reaplicar                                | `spec.template` de un Job es inmutable                                                                                                               | `deploy.yml` lo borra antes de aplicar. Hacerlo a mano con `kubectl delete job`                                                                        |
+| `konnectere_content` no existe tras levantar compose                     | El init de Postgres solo corre con volumen nuevo                                                                                                     | `CREATE DATABASE konnectere_content` dentro del contenedor                                                                                             |
+| `pnpm` avisa de `engines` (Node 22 en lugar de 24)                       | Versión local de Node                                                                                                                                | `nvm use` con Node 24 (`.nvmrc`)                                                                                                                       |
+| `mfe-drift-report` no crea issue                                         | Variable apagada                                                                                                                                     | `gh variable set MFE_DRIFT_REPORT -b true -R konnectere/konnectere-shell`                                                                              |
+| `trivy:image` bloquea el deploy                                          | Vulnerabilidad HIGH o CRITICAL con fix en la imagen                                                                                                  | Actualizar la base o la dependencia. Excepciones justificadas en `.trivyignore`                                                                        |
+| La marca no se aplica y la consola dice `[shell] marca inválida`         | El JSON no pasa `brandFromConfig` (id no kebab-case, color con `;` o `url(`, URL `http:`), o `BRAND_URL` dio HTTP distinto de 2xx o tardó más de 5 s | Leer `issues` en el error de consola, corregir el JSON y reiniciar el pod. Mientras tanto el shell usa la marca por defecto                            |
+| La marca o los overrides funcionan en local pero no en el cluster        | El JSON, el logo o la fuente están en otro origen y la CSP los bloquea                                                                               | Agregar el origen a `CSP_EXTRA_ORIGINS` del shell                                                                                                      |
+| Un override no se ve en pantalla                                         | Namespace o clave incorrectos, o el JSON no tiene la forma `{ idioma: { namespace: { clave: texto } } }`                                             | Revisar la clave en el catálogo del paquete; el shell lista en consola (`console.warn`) las entradas ignoradas                                         |
+| El menú de un MFE no cambia de idioma ni acepta overrides                | El namespace de sus textos no coincide con el `id` del módulo, o el label no sale de su catálogo                                                     | Registrar el catálogo con `defineMessages('<id>', ...)` y armar el label con `xxxText`                                                                 |
+| Un servicio responde 401 a sus pares del ecosistema                      | La cookie o la clave M2M no coincide con la de `auth-bff` o con `SERVICE_API_KEYS`                                                                   | Usar la misma `SESSION_STRATEGY` y `SESSION_JWT_KEYS`, y la clave cuyo hash está en `SERVICE_API_KEYS`                                                 |
 
 ---
 
@@ -1652,8 +1652,8 @@ Los 11 repos tienen su guía técnica en `docs/guide/`, presente en las ramas de
 | **KonnectereModule**     | Manifest de un MFE (`defineModule` de `@konnectere/contracts`): id, rutas, navegación y permisos.                                                 |
 | **Module Federation**    | Carga de un MFE en runtime desde su `remoteEntry.js`, sin rebuild del shell. Opcional.                                                            |
 | **Build-time**           | Integración por dependencia npm: el MFE se compila dentro del shell. Modo por defecto.                                                            |
-| **bff-kit**              | Paquete `@josepanz/konnectere-bff-kit` con módulos y guards NestJS para los BFF.                                                                  |
-| **Contracts**            | Paquete `@josepanz/konnectere-contracts` con manifest, permisos, HTTP, eventos y problem details.                                                 |
+| **bff-kit**              | Paquete `@konnectere/konnectere-bff-kit` con módulos y guards NestJS para los BFF.                                                                |
+| **Contracts**            | Paquete `@konnectere/konnectere-contracts` con manifest, permisos, HTTP, eventos y problem details.                                               |
 | **Canal**                | Dist-tag y tag de imagen por rama: `latest` (master), `next` (qa), `beta` (develop).                                                              |
 | **semantic-release**     | Herramienta que calcula la versión a partir de Conventional Commits y publica.                                                                    |
 | **Conventional Commits** | Formato de mensajes de commit (`feat:`, `fix:`, `docs:`, ...) que valida commitlint.                                                              |

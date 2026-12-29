@@ -1,4 +1,4 @@
-import { base } from '@josepanz/konnectere-eslint-config';
+import { base } from '@konnectere/konnectere-eslint-config';
 
 export default [
   ...base,

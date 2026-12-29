@@ -197,7 +197,7 @@ async function boot(
 /**
  * Arranca el SDK una sola vez por proceso (idempotente: devuelve el mismo handle). `undefined` si
  * `config.enabled` es falso. Para instrumentar módulos ESM conviene arrancarlo antes de importar la app
- * (`node --import @josepanz/konnectere-bff-kit/telemetry/register dist/main.js`).
+ * (`node --import @konnectere/konnectere-bff-kit/telemetry/register dist/main.js`).
  */
 export function startTelemetry(
   config: TelemetryConfig,

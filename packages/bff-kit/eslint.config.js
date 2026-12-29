@@ -1,4 +1,4 @@
-import { nest } from '@josepanz/konnectere-eslint-config';
+import { nest } from '@konnectere/konnectere-eslint-config';
 
 export default [
   ...nest,

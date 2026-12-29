@@ -39,7 +39,7 @@ const tmp = () => {
 describe('loadConfig', () => {
   it('sin archivo devuelve los defaults del ecosistema', () => {
     expect(loadConfig(tmp())).toEqual(resolveConfig(DEFAULT_CONFIG));
-    expect(loadConfig(tmp()).scope).toBe('@josepanz');
+    expect(loadConfig(tmp()).scope).toBe('@konnectere');
   });
   it('lee platform.config.json y mezcla con los defaults', () => {
     const dir = tmp();
@@ -50,7 +50,7 @@ describe('loadConfig', () => {
     const config = loadConfig(dir);
     expect(config.scope).toBe('@acme');
     expect(config.registry).toBe('npm.pkg.github.com');
-    expect(config.upstream.scope).toBe('@josepanz');
+    expect(config.upstream.scope).toBe('@konnectere');
   });
   it('konnectere.config.json tiene prioridad y valida los valores', () => {
     const dir = tmp();
@@ -65,7 +65,7 @@ describe('loadConfig', () => {
 describe('identidad configurable', () => {
   it('matchMfePackage distingue propio y upstream', () => {
     expect(matchMfePackage(ACME, '@acme/acme-crm-web')).toEqual({ id: 'crm-web', upstream: false });
-    expect(matchMfePackage(ACME, '@josepanz/konnectere-crm-web')).toEqual({
+    expect(matchMfePackage(ACME, '@konnectere/konnectere-crm-web')).toEqual({
       id: 'crm-web',
       upstream: true,
     });
@@ -82,7 +82,7 @@ describe('identidad configurable', () => {
     expect(names('crm', ACME, { upstream: true }).pkg).toBe(
       packageName(ACME, 'crm-web', { upstream: true }),
     );
-    expect(names('crm', ACME, { upstream: true }).pkg).toBe('@josepanz/konnectere-crm-web');
+    expect(names('crm', ACME, { upstream: true }).pkg).toBe('@konnectere/konnectere-crm-web');
   });
   it('registeredAliases y registeredMfes siguen el aliasScope', () => {
     const source = addToRegistry(
@@ -107,10 +107,10 @@ describe('identidad configurable', () => {
       releaseUrl: 'https://github.com/acme-org/acme-crm-web/releases/tag/v1.0.0',
     });
     const up = planBump(
-      { package: '@josepanz/konnectere-crm-web', version: '1.0.0', channel: 'beta', mode: 'mr' },
+      { package: '@konnectere/konnectere-crm-web', version: '1.0.0', channel: 'beta', mode: 'mr' },
       ACME,
     );
-    expect(up.releaseUrl).toContain('github.com/josepanz/konnectere-crm-web');
+    expect(up.releaseUrl).toContain('github.com/konnectere/konnectere-crm-web');
     expect(() =>
       planBump({ package: '@acme/otro', version: '1.0.0', channel: 'beta', mode: 'mr' }, ACME),
     ).toThrow(/@acme\/acme-/);

@@ -116,24 +116,24 @@ node scripts/mfe/notify.mjs [--dry-run] [--provider gitlab]
 
 **Variables de entorno.**
 
-| Nombre              | Obligatoria                              | Uso                                                             | Fuente         |
-| ------------------- | ---------------------------------------- | --------------------------------------------------------------- | -------------- |
-| `MFE_BRANCH`        | Sí (GitHub)                              | Rama que publicó: `develop`, `qa` o `master`.                   | `:127`, `:135` |
-| `MFE_RELEASED`      | Sí                                       | `true` si la versión cambió en el release.                      | `:128`         |
-| `MFE_VERSION`       | Sí                                       | Versión nueva (semver).                                         | `:137`         |
-| `MFE_SHA`           | Sí (GitHub, salvo `MFE_MODE`)            | Commit que disparó el workflow, para encontrar el PR.           | `:131`         |
-| `MFE_MODE`          | No                                       | Fuerza `auto-merge`, `mr` o `skip`. Salta la lectura de textos. | `:129`         |
-| `MFE_SHELL_REPO`    | No (default `josepanz/konnectere-shell`) | Repo del shell que recibe el dispatch.                          | `:153`         |
-| `GITHUB_REPOSITORY` | Sí (GitHub)                              | Repo del MFE, para leer commit y PR.                            | `:127`         |
-| `GH_TOKEN`          | Sí (GitHub, sin `--dry-run`)             | Lo usa `gh`. Sin él, el dispatch falla.                         | `:23-30`       |
-| `CI_API_V4_URL`     | Sí (GitLab)                              | Base de la API.                                                 | `:56`          |
-| `CI_PROJECT_ID`     | Sí (GitLab)                              | Proyecto del MFE.                                               | `:69`, `:75`   |
-| `CI_COMMIT_SHA`     | Sí (GitLab)                              | Commit para buscar el MR.                                       | `:69`          |
-| `CI_COMMIT_BRANCH`  | Sí (GitLab)                              | Rama: define canal y filtra el MR.                              | `:71`, `:93`   |
-| `CI_COMMIT_MESSAGE` | No (GitLab)                              | Primer texto a buscar.                                          | `:66`          |
-| `MFE_BUMP_TOKEN`    | Sí (GitLab, sin `MFE_MODE`)              | Token de API.                                                   | `:58`          |
-| `MFE_SHELL_PROJECT` | Sí (GitLab)                              | Proyecto del shell (ruta URL-encoded).                          | `:114`         |
-| `MFE_SHELL_REF`     | No (default `develop`)                   | Rama del shell para el pipeline.                                | `:117`         |
+| Nombre              | Obligatoria                                | Uso                                                             | Fuente         |
+| ------------------- | ------------------------------------------ | --------------------------------------------------------------- | -------------- |
+| `MFE_BRANCH`        | Sí (GitHub)                                | Rama que publicó: `develop`, `qa` o `master`.                   | `:127`, `:135` |
+| `MFE_RELEASED`      | Sí                                         | `true` si la versión cambió en el release.                      | `:128`         |
+| `MFE_VERSION`       | Sí                                         | Versión nueva (semver).                                         | `:137`         |
+| `MFE_SHA`           | Sí (GitHub, salvo `MFE_MODE`)              | Commit que disparó el workflow, para encontrar el PR.           | `:131`         |
+| `MFE_MODE`          | No                                         | Fuerza `auto-merge`, `mr` o `skip`. Salta la lectura de textos. | `:129`         |
+| `MFE_SHELL_REPO`    | No (default `konnectere/konnectere-shell`) | Repo del shell que recibe el dispatch.                          | `:153`         |
+| `GITHUB_REPOSITORY` | Sí (GitHub)                                | Repo del MFE, para leer commit y PR.                            | `:127`         |
+| `GH_TOKEN`          | Sí (GitHub, sin `--dry-run`)               | Lo usa `gh`. Sin él, el dispatch falla.                         | `:23-30`       |
+| `CI_API_V4_URL`     | Sí (GitLab)                                | Base de la API.                                                 | `:56`          |
+| `CI_PROJECT_ID`     | Sí (GitLab)                                | Proyecto del MFE.                                               | `:69`, `:75`   |
+| `CI_COMMIT_SHA`     | Sí (GitLab)                                | Commit para buscar el MR.                                       | `:69`          |
+| `CI_COMMIT_BRANCH`  | Sí (GitLab)                                | Rama: define canal y filtra el MR.                              | `:71`, `:93`   |
+| `CI_COMMIT_MESSAGE` | No (GitLab)                                | Primer texto a buscar.                                          | `:66`          |
+| `MFE_BUMP_TOKEN`    | Sí (GitLab, sin `MFE_MODE`)                | Token de API.                                                   | `:58`          |
+| `MFE_SHELL_PROJECT` | Sí (GitLab)                                | Proyecto del shell (ruta URL-encoded).                          | `:114`         |
+| `MFE_SHELL_REF`     | No (default `develop`)                     | Rama del shell para el pipeline.                                | `:117`         |
 
 **Lectura de textos (cuándo se mira el PR).** Sólo si `MFE_RELEASED=true` y no hay `MFE_MODE`. GitHub: mensaje del commit, título, cuerpo y todos los commits del PR mergeado hacia la rama (`collectTexts`, `:32-50`). GitLab: mensaje del commit, título, descripción y commits del MR mergeado (`collectTextsGitLab`, `~62-80`).
 
@@ -151,7 +151,7 @@ node scripts/mfe/notify.mjs [--dry-run] [--provider gitlab]
 
 **Ejemplos.**
 
-Dry-run forzado con modo `mr` (verificado, sin red; requiere un `package.json` cuyo `name` sea `@josepanz/konnectere-<id>-web` en el directorio actual):
+Dry-run forzado con modo `mr` (verificado, sin red; requiere un `package.json` cuyo `name` sea `@konnectere/konnectere-<id>-web` en el directorio actual):
 
 ```bash
 cd ./tmp-mfe-pkg
@@ -162,8 +162,8 @@ MFE_BRANCH=develop MFE_RELEASED=true MFE_VERSION=1.2.0-beta.1 MFE_MODE=mr \
 Salida observada:
 
 ```text
-[mfe-notify] @josepanz/konnectere-crm-web@1.2.0-beta.1 (beta) modo mr: [mr] encontrado.
-{"package":"@josepanz/konnectere-crm-web","version":"1.2.0-beta.1","channel":"beta","mode":"mr"}
+[mfe-notify] @konnectere/konnectere-crm-web@1.2.0-beta.1 (beta) modo mr: [mr] encontrado.
+{"package":"@konnectere/konnectere-crm-web","version":"1.2.0-beta.1","channel":"beta","mode":"mr"}
 ```
 
 ---
@@ -193,7 +193,7 @@ node scripts/mfe/bump.mjs [--dry-run] [--provider gitlab]
 
 | Nombre                                                                | Obligatoria       | Validación y uso                                                           | Fuente                   |
 | --------------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------- | ------------------------ |
-| `MFE_PACKAGE`                                                         | Sí                | Debe cumplir `@josepanz/konnectere-<id>-web`.                              | `lib.mjs:12`, `:78-79`   |
+| `MFE_PACKAGE`                                                         | Sí                | Debe cumplir `@konnectere/konnectere-<id>-web`.                            | `lib.mjs:12`, `:78-79`   |
 | `MFE_VERSION`                                                         | Sí                | Semver `x.y.z` con prerelease opcional.                                    | `lib.mjs:11`, `:80`      |
 | `MFE_CHANNEL`                                                         | Sí                | `beta` (develop), `next` (qa) o `latest` (master).                         | `lib.mjs:82`             |
 | `MFE_MODE`                                                            | No (default `mr`) | `mr` o `auto-merge`. En `latest`, `auto-merge` pasa a `mr`.                | `lib.mjs:93`             |
@@ -225,14 +225,14 @@ node scripts/mfe/bump.mjs [--dry-run] [--provider gitlab]
 Dry-run (verificado, sin red ni escritura):
 
 ```bash
-MFE_PACKAGE=@josepanz/konnectere-crm-web MFE_VERSION=1.2.0-next.3 MFE_CHANNEL=next MFE_MODE=auto-merge \
+MFE_PACKAGE=@konnectere/konnectere-crm-web MFE_VERSION=1.2.0-next.3 MFE_CHANNEL=next MFE_MODE=auto-merge \
   node <ruta-platform>/scripts/mfe/bump.mjs --dry-run
 ```
 
 Salida observada (resumen):
 
 ```text
-[mfe-bump] @josepanz/konnectere-crm-web@1.2.0-next.3 -> qa, modo auto-merge.
+[mfe-bump] @konnectere/konnectere-crm-web@1.2.0-next.3 -> qa, modo auto-merge.
 { "id": "crm-web", "alias": "@konnectere/crm-web", "target": "qa", "mode": "auto-merge",
   "branch": "mfe/crm-web-1.2.0-next.3", ... }
 ```
@@ -353,10 +353,10 @@ node scripts/apply-rulesets.mjs konnectere-crm-web --dry-run
 Salida observada:
 
 ```text
-== josepanz/konnectere-crm-web
-  [dry-run] POST repos/josepanz/konnectere-crm-web/rulesets  (protect-develop, refs/heads/develop)
-  [dry-run] POST repos/josepanz/konnectere-crm-web/rulesets  (protect-master, refs/heads/master)
-  [dry-run] POST repos/josepanz/konnectere-crm-web/rulesets  (protect-qa, refs/heads/qa)
+== konnectere/konnectere-crm-web
+  [dry-run] POST repos/konnectere/konnectere-crm-web/rulesets  (protect-develop, refs/heads/develop)
+  [dry-run] POST repos/konnectere/konnectere-crm-web/rulesets  (protect-master, refs/heads/master)
+  [dry-run] POST repos/konnectere/konnectere-crm-web/rulesets  (protect-qa, refs/heads/qa)
 ```
 
 Aplicación real a un repo:
@@ -415,7 +415,7 @@ node scripts/enable-security-features.mjs <repo...|--all> [--dry-run]
 node scripts/enable-security-features.mjs konnectere-crm-web --dry-run
 ```
 
-Salida esperada: `== josepanz/konnectere-crm-web` seguido de una línea `[dry-run] gh api ...` por paso. Para aplicar, quitar `--dry-run`.
+Salida esperada: `== konnectere/konnectere-crm-web` seguido de una línea `[dry-run] gh api ...` por paso. Para aplicar, quitar `--dry-run`.
 
 ---
 

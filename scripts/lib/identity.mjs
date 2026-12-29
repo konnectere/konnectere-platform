@@ -28,6 +28,9 @@ const ORIGINAL = resolveConfig(DEFAULT_CONFIG);
 const CODE_FILE = /\.(?:[cm]?[jt]sx?|vue)$/;
 const LIBS = UPSTREAM_LIBS.join('|');
 const REPOS = UPSTREAM_REPOS.join('|');
+// Usuario dueño original (CODEOWNERS de las plantillas). El owner del kit ahora es la organización, así que el usuario
+// ya no coincide con OWNER: se traduce aparte al owner de la instancia (sin tocar los paquetes de guardian).
+const LEGACY_OWNER = ['jose', 'panz'].join('');
 const PLACEHOLDER = /\uE000(\d+)\uE001/g;
 const CAPITAL = BRAND.charAt(0).toUpperCase() + BRAND.slice(1);
 
@@ -76,6 +79,7 @@ function rulesFor(config, consume) {
     [re(CAPITAL), config.displayName],
     [re(BRAND), name],
     [re(OWNER), config.owner],
+    [re(`${LEGACY_OWNER}(?!/guardian)`), config.owner],
   ];
 }
 

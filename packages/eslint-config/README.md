@@ -1,4 +1,4 @@
-# @josepanz/konnectere-eslint-config
+# @konnectere/konnectere-eslint-config
 
 ESLint flat config compartida (presets `base`, `react`, `nest`). Se consume como `@konnectere/eslint-config` (alias pnpm).
 

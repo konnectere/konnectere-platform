@@ -3,4 +3,4 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@josepanz/*'
+  - '@konnectere/*'

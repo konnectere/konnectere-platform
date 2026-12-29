@@ -1,4 +1,4 @@
-import { hasPermission, type Permission } from '@josepanz/konnectere-contracts';
+import { hasPermission, type Permission } from '@konnectere/konnectere-contracts';
 import type { ServerResponse } from 'node:http';
 import { maskIp, summarizeUserAgent } from '../audit/sanitize.js';
 import { headerValue, parseCookies } from '../cookies.js';

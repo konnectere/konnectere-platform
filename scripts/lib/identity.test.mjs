@@ -20,22 +20,22 @@ const FORK = resolveConfig({ ...CONSUME, upstream: null });
 
 describe('renameText', () => {
   it('no cambia nada con la identidad original', () => {
-    const text = '@josepanz/konnectere-ui ghcr.io/josepanz/konnectere-shell Konnectere';
+    const text = '@konnectere/konnectere-ui ghcr.io/konnectere/konnectere-shell Konnectere';
     expect(isOriginalIdentity(resolveConfig())).toBe(true);
     expect(renameText(text, resolveConfig())).toBe(text);
   });
   it('consume: renombra lo propio y conserva las librerías del upstream', () => {
     const text = [
-      '"@konnectere/ui": "npm:@josepanz/konnectere-ui@1.4.0"',
-      '"@konnectere/admin-web": "npm:@josepanz/konnectere-admin-web@1.2.0"',
-      'image: ghcr.io/josepanz/konnectere-shell',
+      '"@konnectere/ui": "npm:@konnectere/konnectere-ui@1.4.0"',
+      '"@konnectere/admin-web": "npm:@konnectere/konnectere-admin-web@1.2.0"',
+      'image: ghcr.io/konnectere/konnectere-shell',
       'import type { KonnectereModule } from "@konnectere/contracts";',
       'ecosistema Konnectere en konnectere.example.com por josepanz',
       '../konnectere-platform/compose',
       'KONNECTERE_X, konnectere_auth, konnectere-bot',
     ].join('\n');
     const out = renameText(text, CONSUME, { relPath: 'src/x.ts' });
-    expect(out).toContain('"@konnectere/ui": "npm:@josepanz/konnectere-ui@1.4.0"');
+    expect(out).toContain('"@konnectere/ui": "npm:@konnectere/konnectere-ui@1.4.0"');
     expect(out).toContain('"@acme/admin-web": "npm:@acme/acme-admin-web@1.2.0"');
     expect(out).toContain('image: ghcr.io/acme-org/acme-shell');
     expect(out).toContain('KonnectereModule');
@@ -51,7 +51,7 @@ describe('renameText', () => {
   });
   it('fork: renombra también las librerías y los identificadores', () => {
     const out = renameText(
-      '"@konnectere/ui": "npm:@josepanz/konnectere-ui@1.4.0" KonnectereModule',
+      '"@konnectere/ui": "npm:@konnectere/konnectere-ui@1.4.0" KonnectereModule',
       FORK,
       { relPath: 'a.ts' },
     );
@@ -80,13 +80,13 @@ describe('sync-templates con identidad propia', () => {
     expect(result.skipped.map((s) => s.file)).toEqual(['.github/workflows/integration.yml']);
     const npmrc = readFileSync(join(target, '.npmrc'), 'utf8');
     expect(npmrc).toContain('@acme:registry=https://registry.acme.example');
-    expect(npmrc).toContain('@josepanz:registry=https://registry.acme.example');
+    expect(npmrc).toContain('@konnectere:registry=https://registry.acme.example');
     const kustom = readFileSync(join(target, 'k8s/base/kustomization.yaml'), 'utf8');
     expect(kustom).toContain('newName: ghcr.io/acme-org/acme-crm-bff');
     expect(readFileSync(join(target, '.github/CODEOWNERS'), 'utf8')).toContain('@acme-org');
     const ws = readFileSync(join(target, 'pnpm-workspace.yaml'), 'utf8');
     expect(ws).toContain("'@acme/*'");
-    expect(ws).toContain("'@josepanz/*'");
+    expect(ws).toContain("'@konnectere/*'");
     const dependabot = readFileSync(join(target, '.github/dependabot.yml'), 'utf8');
     expect(dependabot).not.toMatch(/josepanz/);
   });
