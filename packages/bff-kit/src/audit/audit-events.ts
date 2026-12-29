@@ -7,7 +7,7 @@ import {
   type OnModuleDestroy,
   type OnModuleInit,
 } from '@nestjs/common';
-import type { AuditEventInput } from '@josepanz/konnectere-contracts';
+import type { AuditEventInput } from '@konnectere/konnectere-contracts';
 import type { DataAuditConfig } from './config.js';
 import { currentAuditTransaction } from './context.js';
 import type { FetchLike } from './data-audit.relay.js';

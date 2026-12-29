@@ -236,13 +236,13 @@ importers:
       '@commitlint/cli':
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)(typescript@7.0.2)
-      '@josepanz/konnectere-commitlint-config':
+      '@konnectere/konnectere-commitlint-config':
         specifier: workspace:*
         version: link:packages/commitlint-config
-      '@josepanz/konnectere-eslint-config':
+      '@konnectere/konnectere-eslint-config':
         specifier: workspace:*
         version: link:packages/eslint-config
-      '@josepanz/konnectere-prettier-config':
+      '@konnectere/konnectere-prettier-config':
         specifier: workspace:*
         version: link:packages/prettier-config
       '@mermaid-js/mermaid-cli':
@@ -297,10 +297,10 @@ importers:
         specifier: 6.1.1
         version: 6.1.1(supports-color@7.2.0)
     devDependencies:
-      '@josepanz/konnectere-eslint-config':
+      '@konnectere/konnectere-eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@josepanz/konnectere-tsconfig':
+      '@konnectere/konnectere-tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@types/node':
@@ -321,7 +321,7 @@ importers:
 
   packages/bff-kit:
     dependencies:
-      '@josepanz/konnectere-contracts':
+      '@konnectere/konnectere-contracts':
         specifier: workspace:*
         version: link:../contracts
       ioredis:
@@ -331,10 +331,10 @@ importers:
         specifier: ^6.3.1
         version: 6.3.1
     devDependencies:
-      '@josepanz/konnectere-eslint-config':
+      '@konnectere/konnectere-eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@josepanz/konnectere-tsconfig':
+      '@konnectere/konnectere-tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@nestjs/common':
@@ -392,10 +392,10 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@josepanz/konnectere-eslint-config':
+      '@konnectere/konnectere-eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@josepanz/konnectere-tsconfig':
+      '@konnectere/konnectere-tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@vitest/coverage-v8':
@@ -420,10 +420,10 @@ importers:
         specifier: ^4.10.0
         version: 4.14.1(playwright-core@1.66.0)
     devDependencies:
-      '@josepanz/konnectere-eslint-config':
+      '@konnectere/konnectere-eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@josepanz/konnectere-tsconfig':
+      '@konnectere/konnectere-tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@playwright/test':

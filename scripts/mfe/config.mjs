@@ -9,7 +9,7 @@ export const CONFIG_FILES = [`${['konne', 'ctere'].join('')}.config.json`, 'plat
 // Los literales del ecosistema original se arman por partes: así un fork renombrado por `instantiate` conserva
 // estos defaults y las verificaciones de restos no los marcan.
 export const ORIGINAL_BRAND = ['konne', 'ctere'].join('');
-export const ORIGINAL_OWNER = ['jose', 'panz'].join('');
+export const ORIGINAL_OWNER = ['konne', 'ctere'].join('');
 
 const UPSTREAM_DEFAULTS = {
   scope: `@${ORIGINAL_OWNER}`,

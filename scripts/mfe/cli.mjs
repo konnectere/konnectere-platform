@@ -11,7 +11,7 @@
 // semver entre el dist-tag del canal y los más estables (beta: beta/next/latest, next: next/latest): si el canal no existe
 // (un MFE que todavía no publicó `-beta`/`-next`) o quedó detrás de uno más estable, se usa ese y se avisa.
 // Modo build: instala `<aliasScope>/<id>-web@npm:<scope>/<prefijo><id>-web@<versión exacta>` (valores de
-// `konnectere.config.json`/`platform.config.json`; sin archivo: `@konnectere/<id>-web@npm:@josepanz/konnectere-<id>-web@...`;
+// `konnectere.config.json`/`platform.config.json`; sin archivo: `@konnectere/<id>-web@npm:@konnectere/konnectere-<id>-web@...`;
 // con `--upstream` el paquete sale del scope del upstream, ej. un MFE publicado por el ecosistema base) y edita
 // src/modules/registry.ts y src/app.css entre marcadores. Modo remote: agrega/actualiza la entrada en
 // k8s/overlays/<env>/remotes.json (Module Federation en runtime, sin instalar nada).

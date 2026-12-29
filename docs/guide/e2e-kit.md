@@ -10,7 +10,7 @@ Fuente: `packages/e2e-kit/src/`. Plantillas para adoptar: `packages/e2e-kit/temp
 ## Instalar
 
 ```bash
-pnpm add -D @konnectere/e2e-kit@npm:@josepanz/konnectere-e2e-kit@<versión> @playwright/test
+pnpm add -D @konnectere/e2e-kit@npm:@konnectere/konnectere-e2e-kit@<versión> @playwright/test
 pnpm add -D @axe-core/playwright   # opcional: expectA11y({ axe: true })
 ```
 
@@ -121,7 +121,7 @@ test.describe('lector', () => {
 
 El shell no cambia en esta tanda; para adoptarlo:
 
-1. `pnpm add -D @konnectere/e2e-kit@npm:@josepanz/konnectere-e2e-kit@<versión>`.
+1. `pnpm add -D @konnectere/e2e-kit@npm:@konnectere/konnectere-e2e-kit@<versión>`.
 2. `playwright.config.ts`: `konnectereConfig({ webServer: <comando actual>, webServerEnv: <env actual>, extraWebServers: <remote
 fixture> })` (mantiene puertos 4173/5173, `@real` y `locale`). Pasar `webServer`/`extraWebServers` como funciones de
    `{ port, remotePort }` para que `E2E_PORT`/`E2E_REMOTE_PORT` funcionen.
@@ -142,8 +142,8 @@ probar sus pantallas con distintos permisos sin IdP.
 
 ## Autoprueba del paquete
 
-`pnpm --filter @josepanz/konnectere-e2e-kit test` corre los unitarios (páginas falsas, sin navegador).
-`pnpm --filter @josepanz/konnectere-e2e-kit test:e2e` corre `e2e/kit.spec.ts` con Chromium real contra
+`pnpm --filter @konnectere/konnectere-e2e-kit test` corre los unitarios (páginas falsas, sin navegador).
+`pnpm --filter @konnectere/konnectere-e2e-kit test:e2e` corre `e2e/kit.spec.ts` con Chromium real contra
 `e2e/fixture-app` (una app mínima con los mismos roles y nombres accesibles que el shell y los endpoints de auth-bff):
 login por formulario y por API, sesión simulada (msw y route), navegación, idioma, tema, paleta, logout, diagnóstico y a11y.
 Requiere `pnpm exec playwright install chromium`; no forma parte de `pnpm verify`.

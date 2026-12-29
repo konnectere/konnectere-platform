@@ -35,17 +35,17 @@ describe('registeredMfes', () => {
   it('toma sólo los alias @konnectere/*-web con spec npm:', () => {
     const list = registeredMfes({
       dependencies: {
-        '@konnectere/crm-web': 'npm:@josepanz/konnectere-crm-web@1.2.0-beta.1',
-        '@konnectere/ui': 'npm:@josepanz/konnectere-ui@^1.0.1',
+        '@konnectere/crm-web': 'npm:@konnectere/konnectere-crm-web@1.2.0-beta.1',
+        '@konnectere/ui': 'npm:@konnectere/konnectere-ui@^1.0.1',
         react: '19.3.0',
       },
     });
     expect(list).toEqual([
       {
         alias: '@konnectere/crm-web',
-        pkg: '@josepanz/konnectere-crm-web',
+        pkg: '@konnectere/konnectere-crm-web',
         installed: BETA,
-        spec: 'npm:@josepanz/konnectere-crm-web@1.2.0-beta.1',
+        spec: 'npm:@konnectere/konnectere-crm-web@1.2.0-beta.1',
       },
     ]);
   });
@@ -57,8 +57,8 @@ describe('registeredMfes (alias npm)', () => {
       dependencies: {
         '@konnectere/a-web': '^1.0.0',
         '@konnectere/b-web': 'npm:sin-scope@1.0.0',
-        '@konnectere/c-web': 'npm:@josepanz@1.0.0',
-        '@konnectere/d-web': 'npm:@josepanz/konnectere-d-web',
+        '@konnectere/c-web': 'npm:@konnectere@1.0.0',
+        '@konnectere/d-web': 'npm:@konnectere/konnectere-d-web',
       },
     });
     expect(list).toEqual([]);
@@ -66,7 +66,7 @@ describe('registeredMfes (alias npm)', () => {
 });
 
 describe('computeDrift', () => {
-  const row = { pkg: '@josepanz/konnectere-crm-web', alias: '@konnectere/crm-web' };
+  const row = { pkg: '@konnectere/konnectere-crm-web', alias: '@konnectere/crm-web' };
   it('marca atraso sólo si la instalada es menor que el dist-tag', () => {
     const drift = computeDrift([
       { ...row, branch: 'develop', installed: BETA, tagVersion: '1.2.0-beta.3' },

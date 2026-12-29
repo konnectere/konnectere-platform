@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const GUIDE_DIR = 'docs/guia';
 const SOURCE = join(ROOT, GUIDE_DIR, 'guia-implementacion.md');
 const OUTPUT = join(ROOT, GUIDE_DIR, 'guia-implementacion.pdf');
-const REPO_BLOB_URL = 'https://github.com/josepanz/konnectere-platform/blob/develop/';
+const REPO_BLOB_URL = 'https://github.com/konnectere/konnectere-platform/blob/develop/';
 
 const FENCE = /^(```|~~~)/;
 

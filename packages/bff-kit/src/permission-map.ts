@@ -3,7 +3,7 @@ import {
   createPermissionMapper,
   parsePermissionMapConfig,
   type PermissionMapper,
-} from '@josepanz/konnectere-contracts';
+} from '@konnectere/konnectere-contracts';
 
 /**
  * Construye el `PermissionMapper` desde `PERMISSIONS_MAP`: un JSON (`{"format":"colon","module":"admin"}`) o la ruta de un

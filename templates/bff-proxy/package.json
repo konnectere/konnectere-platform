@@ -31,8 +31,8 @@
     "release:dry": "semantic-release --dry-run --no-ci"
   },
   "dependencies": {
-    "@konnectere/bff-kit": "npm:@josepanz/konnectere-bff-kit@{{BFF_KIT_VERSION}}",
-    "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@{{BFF_KIT_VERSION}}",
+    "@konnectere/bff-kit": "npm:@konnectere/konnectere-bff-kit@{{BFF_KIT_VERSION}}",
+    "@konnectere/contracts": "npm:@konnectere/konnectere-contracts@{{BFF_KIT_VERSION}}",
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
@@ -42,10 +42,10 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@konnectere/commitlint-config": "npm:@josepanz/konnectere-commitlint-config@{{CONFIGS_VERSION}}",
-    "@konnectere/eslint-config": "npm:@josepanz/konnectere-eslint-config@{{CONFIGS_VERSION}}",
-    "@konnectere/prettier-config": "npm:@josepanz/konnectere-prettier-config@{{CONFIGS_VERSION}}",
-    "@konnectere/tsconfig": "npm:@josepanz/konnectere-tsconfig@{{CONFIGS_VERSION}}",
+    "@konnectere/commitlint-config": "npm:@konnectere/konnectere-commitlint-config@{{CONFIGS_VERSION}}",
+    "@konnectere/eslint-config": "npm:@konnectere/konnectere-eslint-config@{{CONFIGS_VERSION}}",
+    "@konnectere/prettier-config": "npm:@konnectere/konnectere-prettier-config@{{CONFIGS_VERSION}}",
+    "@konnectere/tsconfig": "npm:@konnectere/konnectere-tsconfig@{{CONFIGS_VERSION}}",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
     "@semantic-release/github": "^12.0.11",

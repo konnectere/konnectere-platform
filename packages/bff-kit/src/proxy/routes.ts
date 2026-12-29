@@ -1,4 +1,4 @@
-import type { Permission, PermissionMode } from '@josepanz/konnectere-contracts';
+import type { Permission, PermissionMode } from '@konnectere/konnectere-contracts';
 import { checkBody } from './route-body.js';
 
 export const HTTP_METHODS = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;

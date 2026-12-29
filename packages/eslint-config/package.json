@@ -1,5 +1,5 @@
 {
-  "name": "@josepanz/konnectere-eslint-config",
+  "name": "@konnectere/konnectere-eslint-config",
   "version": "1.16.0",
   "description": "ESLint flat config compartida de Konnectere (presets base, react, nest)",
   "license": "MIT",
@@ -34,7 +34,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/josepanz/konnectere-platform.git",
+    "url": "git+https://github.com/konnectere/konnectere-platform.git",
     "directory": "packages/eslint-config"
   }
 }

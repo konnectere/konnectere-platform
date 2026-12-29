@@ -1,5 +1,5 @@
 // Repos del ecosistema Konnectere (owner por defecto y lista para --all).
-export const DEFAULT_OWNER = 'josepanz';
+export const DEFAULT_OWNER = 'konnectere';
 export const ECOSYSTEM_REPOS = [
   'konnectere-platform',
   'konnectere-ui',
@@ -14,7 +14,7 @@ export const ECOSYSTEM_REPOS = [
   'konnectere-content-web',
 ];
 
-/** `repo` -> `josepanz/repo`; `owner/repo` se respeta. */
+/** `repo` -> `konnectere/repo`; `owner/repo` se respeta. */
 export function qualify(repo, owner = DEFAULT_OWNER) {
   return repo.includes('/') ? repo : `${owner}/${repo}`;
 }

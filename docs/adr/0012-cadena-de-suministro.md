@@ -15,7 +15,7 @@ deciders: José Panza
 - **Advisory sin fix**: se ignora explícitamente con `auditConfig.ignoreGhsas` y comentario de justificación y fecha de
   revisión (ver `templates/docs/SECURITY.md`); nunca en silencio.
 - **Dependabot**: npm, github-actions y docker (bff/web) semanal hacia `develop`, grupos minor/patch, pocos PRs abiertos.
-  Se ignoran `@josepanz/*` y `@konnectere/*`: los paquetes propios siguen su propio release y los MFEs llegan por ADR 0011.
+  Se ignoran `@konnectere/*` y `@konnectere/*`: los paquetes propios siguen su propio release y los MFEs llegan por ADR 0011.
 - **Auto-merge de Dependabot** sólo para `version-update:semver-patch|minor`, con `dependabot/fetch-metadata`. Como el
   auto-merge nativo no existe en repos privados del plan Free, el workflow espera los checks consultándolos con `gh` y
   mergea con merge commit. Los major nunca se mergean solos. Un merge hecho con `GITHUB_TOKEN` no dispara el release de la

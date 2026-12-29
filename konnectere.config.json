@@ -1,15 +1,15 @@
 {
   "name": "konnectere",
   "displayName": "Konnectere",
-  "scope": "@josepanz",
-  "owner": "josepanz",
+  "scope": "@konnectere",
+  "owner": "konnectere",
   "packagePrefix": "konnectere-",
   "aliasScope": "@konnectere",
   "registry": "npm.pkg.github.com",
-  "imageRegistry": "ghcr.io/josepanz",
+  "imageRegistry": "ghcr.io/konnectere",
   "upstream": {
-    "scope": "@josepanz",
-    "owner": "josepanz",
+    "scope": "@konnectere",
+    "owner": "konnectere",
     "packagePrefix": "konnectere-",
     "aliasScope": "@konnectere"
   }

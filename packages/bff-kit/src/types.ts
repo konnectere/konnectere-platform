@@ -1,4 +1,4 @@
-import type { Session } from '@josepanz/konnectere-contracts';
+import type { Session } from '@konnectere/konnectere-contracts';
 
 /** Tokens OIDC. Viven sólo en Redis; nunca se envían al browser. */
 export interface StoredTokens {

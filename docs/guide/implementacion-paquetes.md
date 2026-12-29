@@ -1,6 +1,6 @@
 # Implementación de los paquetes compartidos, paso a paso
 
-Guía para usar `@josepanz/konnectere-*` en un proyecto nuevo (shell, MFE o BFF) importándolos como `@konnectere/*`. Los nombres de cada export, opciones y valores por defecto están en [referencia-paquetes.md](./referencia-paquetes.md). Los errores habituales están en [troubleshooting-paquetes.md](./troubleshooting-paquetes.md).
+Guía para usar `@konnectere/konnectere-*` en un proyecto nuevo (shell, MFE o BFF) importándolos como `@konnectere/*`. Los nombres de cada export, opciones y valores por defecto están en [referencia-paquetes.md](./referencia-paquetes.md). Los errores habituales están en [troubleshooting-paquetes.md](./troubleshooting-paquetes.md).
 
 Convenciones usadas aquí:
 
@@ -16,7 +16,7 @@ Los paquetes están en GitHub Packages bajo el scope del owner, porque GitHub ex
 
 ```ini
 # .npmrc del proyecto consumidor
-@josepanz:registry=<URL del registry de GitHub Packages, copiar de .npmrc del repo de la plataforma>
+@konnectere:registry=<URL del registry de GitHub Packages, copiar de .npmrc del repo de la plataforma>
 ```
 
 No poner el token en este archivo. El README del repo indica que pnpm no interpola `${NODE_AUTH_TOKEN}` en el `.npmrc` de proyecto.
@@ -42,30 +42,30 @@ Ninguna de estas variables tiene valor de ejemplo en este documento. Si la insta
 Patrón de alias (pnpm `npm:` alias): la clave es el nombre que usa el código, el valor es el paquete publicado con su rango. Ejemplo real de otros repos del ecosistema:
 
 ```json
-"@konnectere/eslint-config": "npm:@josepanz/konnectere-eslint-config@^1.5.0"
+"@konnectere/eslint-config": "npm:@konnectere/konnectere-eslint-config@^1.5.0"
 ```
 
 Instalación de las configuraciones de desarrollo:
 
 ```bash
 pnpm add -D \
-  @konnectere/eslint-config@npm:@josepanz/konnectere-eslint-config@^1.7.0 \
-  @konnectere/tsconfig@npm:@josepanz/konnectere-tsconfig@^1.7.0 \
-  @konnectere/prettier-config@npm:@josepanz/konnectere-prettier-config@^1.7.0 \
-  @konnectere/commitlint-config@npm:@josepanz/konnectere-commitlint-config@^1.7.0 \
+  @konnectere/eslint-config@npm:@konnectere/konnectere-eslint-config@^1.7.0 \
+  @konnectere/tsconfig@npm:@konnectere/konnectere-tsconfig@^1.7.0 \
+  @konnectere/prettier-config@npm:@konnectere/konnectere-prettier-config@^1.7.0 \
+  @konnectere/commitlint-config@npm:@konnectere/konnectere-commitlint-config@^1.7.0 \
   eslint@^10.0.0
 ```
 
 Librería de contrato (shell y MFE):
 
 ```bash
-pnpm add @konnectere/contracts@npm:@josepanz/konnectere-contracts@^1.7.0 react-router@^8.5.0
+pnpm add @konnectere/contracts@npm:@konnectere/konnectere-contracts@^1.7.0 react-router@^8.5.0
 ```
 
 Kit de BFF (NestJS). Los peers de NestJS, `reflect-metadata` y `rxjs` son obligatorios porque el paquete los declara como `peerDependencies`:
 
 ```bash
-pnpm add @konnectere/bff-kit@npm:@josepanz/konnectere-bff-kit@^1.7.0 \
+pnpm add @konnectere/bff-kit@npm:@konnectere/konnectere-bff-kit@^1.7.0 \
   @nestjs/common@^12.6.0 @nestjs/core@^12.6.0 reflect-metadata@^0.2.2 rxjs@^7.8.0
 ```
 
@@ -74,26 +74,26 @@ Entrada equivalente en `package.json`:
 ```json
 {
   "devDependencies": {
-    "@konnectere/commitlint-config": "npm:@josepanz/konnectere-commitlint-config@^1.7.0",
-    "@konnectere/eslint-config": "npm:@josepanz/konnectere-eslint-config@^1.7.0",
-    "@konnectere/prettier-config": "npm:@josepanz/konnectere-prettier-config@^1.7.0",
-    "@konnectere/tsconfig": "npm:@josepanz/konnectere-tsconfig@^1.7.0",
+    "@konnectere/commitlint-config": "npm:@konnectere/konnectere-commitlint-config@^1.7.0",
+    "@konnectere/eslint-config": "npm:@konnectere/konnectere-eslint-config@^1.7.0",
+    "@konnectere/prettier-config": "npm:@konnectere/konnectere-prettier-config@^1.7.0",
+    "@konnectere/tsconfig": "npm:@konnectere/konnectere-tsconfig@^1.7.0",
     "eslint": "^10.0.0"
   },
   "dependencies": {
-    "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.7.0",
+    "@konnectere/contracts": "npm:@konnectere/konnectere-contracts@^1.7.0",
     "react-router": "^8.5.0"
   }
 }
 ```
 
-Para un BFF, añadir `"@konnectere/bff-kit": "npm:@josepanz/konnectere-bff-kit@^1.7.0"` y los peers de NestJS a `dependencies`. Para un MFE o shell no hace falta `bff-kit`. Si se usa `@konnectere/contracts` y `@konnectere/bff-kit`, instalar la misma versión de `contracts` en ambos: `bff-kit` depende de `@josepanz/konnectere-contracts` y los tipos sólo se deduplican si la versión coincide.
+Para un BFF, añadir `"@konnectere/bff-kit": "npm:@konnectere/konnectere-bff-kit@^1.7.0"` y los peers de NestJS a `dependencies`. Para un MFE o shell no hace falta `bff-kit`. Si se usa `@konnectere/contracts` y `@konnectere/bff-kit`, instalar la misma versión de `contracts` en ambos: `bff-kit` depende de `@konnectere/konnectere-contracts` y los tipos sólo se deduplican si la versión coincide.
 
 Nota de verificación: la sintaxis `alias@npm:paquete@rango` es la de pnpm. No se ejecutó `pnpm add` contra GitHub Packages en este entorno (requiere token): no verificado; sí se verificó que `extends` y `import` por el alias resuelven en un proyecto de prueba con copias de los paquetes.
 
 ## Paso 4. Alias en `tsconfig` (`paths`): no hace falta
 
-Los paquetes no usan `paths` ni necesitan que el consumidor lo defina. El alias `@konnectere/*` se resuelve por `node_modules` del consumidor. Los `tsconfig.json` de los propios paquetes sólo extienden `@josepanz/konnectere-tsconfig/base.json` (`packages/contracts/tsconfig.json:2`), y el código de `bff-kit` importa `@josepanz/konnectere-contracts`.
+Los paquetes no usan `paths` ni necesitan que el consumidor lo defina. El alias `@konnectere/*` se resuelve por `node_modules` del consumidor. Los `tsconfig.json` de los propios paquetes sólo extienden `@konnectere/konnectere-tsconfig/base.json` (`packages/contracts/tsconfig.json:2`), y el código de `bff-kit` importa `@konnectere/konnectere-contracts`.
 
 Por eso el `tsconfig.json` del consumidor no lleva `paths` para `@konnectere/*`. Añadirlo sólo si el proyecto necesita apuntar a fuentes locales (no es un caso del ecosistema).
 
@@ -321,7 +321,7 @@ Rotar claves: añadir la nueva clave con otro `kid` a `SESSION_JWT_KEYS`, cambia
 
 ## Paso 8. Checklist de verificación del proyecto consumidor
 
-- `.npmrc` con el scope `@josepanz` y sin token.
+- `.npmrc` con el scope `@konnectere` y sin token.
 - Variable de token definida (`test -n "$NODE_AUTH_TOKEN"` o la variable local equivalente).
 - `pnpm install` sin errores de registry.
 - `pnpm exec tsc -p tsconfig.json --noEmit` pasa.

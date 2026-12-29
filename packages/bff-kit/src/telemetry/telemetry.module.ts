@@ -64,7 +64,7 @@ export class TelemetryService implements OnModuleInit, OnApplicationShutdown {
     if (!preloaded)
       this.logger.warn(
         'OpenTelemetry arrancó dentro de la app: para trazar HTTP/Express en ESM usar ' +
-          '`node --import @josepanz/konnectere-bff-kit/telemetry/register`',
+          '`node --import @konnectere/konnectere-bff-kit/telemetry/register`',
       );
     this.logger.log(
       `OpenTelemetry activo (${this.config.serviceName} -> ${this.config.endpoint}); ` +

@@ -72,13 +72,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: josepanz/konnectere-platform
+          repository: konnectere/konnectere-platform
           ref: ${{ inputs.platform_ref || github.head_ref || github.ref_name }}
           path: platform
       - name: Clonar los repos (manifiestos k8s reales) en la rama del ambiente
         run: |
           mkdir repos
-          for r in $REPOS; do git clone --quiet --depth 1 --branch "$CHANNEL" "https://github.com/josepanz/$r.git" "repos/$r"; done
+          for r in $REPOS; do git clone --quiet --depth 1 --branch "$CHANNEL" "https://github.com/konnectere/$r.git" "repos/$r"; done
       - uses: helm/kind-action@v1.15.2
         with:
           cluster_name: konnectere
@@ -100,9 +100,9 @@ jobs:
             # Imágenes que el deploy.yml del repo va a pedir: la de la app y, si tiene el componente migrate, la -migrate.
             images="$r"; [ ! -f "repos/$r/k8s/components/migrate/job-migrate.yaml" ] || images="$r $r-migrate"
             v="$(jq -r .version "repos/$r/package.json")"
-            ok=1; for i in $images; do docker manifest inspect "ghcr.io/josepanz/$i:$v" >/dev/null 2>&1 || ok=0; done
+            ok=1; for i in $images; do docker manifest inspect "ghcr.io/konnectere/$i:$v" >/dev/null 2>&1 || ok=0; done
             if [ "$ok" = 0 ]; then echo "Faltan imágenes de $r en la versión $v; se usa el tag de canal ${tag}."; v="$tag"; fi
-            for i in $images; do docker manifest inspect "ghcr.io/josepanz/$i:$v" >/dev/null || { echo "::error::falta $i:$v"; exit 1; }; done
+            for i in $images; do docker manifest inspect "ghcr.io/konnectere/$i:$v" >/dev/null || { echo "::error::falta $i:$v"; exit 1; }; done
             echo "$r=$v" | tee -a versions.env
           done
       - name: Infraestructura (Postgres, Redis, Keycloak con el realm del ecosistema)

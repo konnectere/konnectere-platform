@@ -128,7 +128,7 @@ Todas las salidas van con prefijo `[mfe-notify]`. Los casos "no se propaga" sale
 ### Paquete no soportado (salida 1)
 
 - **Mensaje:** `[mfe-notify] no se propaga: paquete no soportado: <name>.` (`lib.mjs:58`). No lleva el prefijo `ERROR`, pero el código de salida es 1 (`notify.mjs:102`).
-- **Causa:** el `name` del `package.json` no cumple `@josepanz/konnectere-<id>-web` (`lib.mjs:12`).
+- **Causa:** el `name` del `package.json` no cumple `@konnectere/konnectere-<id>-web` (`lib.mjs:12`).
 - **Solución:** renombrar el paquete o no usar `notify` en ese repo.
 
 ### Versión inválida (salida 1)
@@ -162,7 +162,7 @@ Todas las salidas de error van con prefijo `[mfe-bump] ERROR:` y salen con códi
 ### Validación del plan
 
 - **Mensajes (exactos, `scripts/mfe/lib.mjs`):**
-  - `paquete inválido: '<pkg>' (se espera @josepanz/konnectere-<id>-web)` (`:79`).
+  - `paquete inválido: '<pkg>' (se espera @konnectere/konnectere-<id>-web)` (`:79`).
   - `versión inválida: '<v>'` (`:80`).
   - `canal inválido: '<c>' (beta|next|latest)` (`:82`).
   - `modo inválido: '<m>' (mr|auto-merge)` (`:85`).
