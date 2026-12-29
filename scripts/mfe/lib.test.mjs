@@ -10,7 +10,7 @@ import {
   targetForChannel,
 } from './lib.mjs';
 
-const CRM_WEB = '@josepanz/konnectere-crm-web';
+const CRM_WEB = '@konnectere/konnectere-crm-web';
 const CRM_ALIAS = '@konnectere/crm-web';
 const AUTO_MERGE = 'auto-merge';
 const TAG_AUTO_MERGE = '[auto-merge]';
@@ -114,11 +114,11 @@ describe('planBump', () => {
     });
     expect(plan).toMatchObject({
       alias: CRM_ALIAS,
-      spec: 'npm:@josepanz/konnectere-crm-web@1.2.0-next.3',
+      spec: 'npm:@konnectere/konnectere-crm-web@1.2.0-next.3',
       target: 'qa',
       mode: AUTO_MERGE,
       branch: 'mfe/crm-web-1.2.0-next.3',
-      title: 'chore(mfe): @josepanz/konnectere-crm-web 1.2.0-next.3',
+      title: 'chore(mfe): @konnectere/konnectere-crm-web 1.2.0-next.3',
     });
   });
   it('master nunca auto-mergea', () => {
@@ -142,12 +142,12 @@ describe('planBump', () => {
 
 describe('replaceDependency', () => {
   const src =
-    '{\n  "dependencies": {\n    "@konnectere/crm-web": "npm:@josepanz/konnectere-crm-web@^1.0.0",\n    "react": "19.3.0"\n  }\n}\n';
+    '{\n  "dependencies": {\n    "@konnectere/crm-web": "npm:@konnectere/konnectere-crm-web@^1.0.0",\n    "react": "19.3.0"\n  }\n}\n';
   it('reemplaza sólo la línea del alias', () => {
-    const r = replaceDependency(src, CRM_ALIAS, 'npm:@josepanz/konnectere-crm-web@1.2.0');
+    const r = replaceDependency(src, CRM_ALIAS, 'npm:@konnectere/konnectere-crm-web@1.2.0');
     expect(r.found).toBe(true);
-    expect(r.previous).toBe('npm:@josepanz/konnectere-crm-web@^1.0.0');
-    expect(r.text).toContain('"@konnectere/crm-web": "npm:@josepanz/konnectere-crm-web@1.2.0"');
+    expect(r.previous).toBe('npm:@konnectere/konnectere-crm-web@^1.0.0');
+    expect(r.text).toContain('"@konnectere/crm-web": "npm:@konnectere/konnectere-crm-web@1.2.0"');
     expect(r.text).toContain('"react": "19.3.0"');
   });
   it('informa si el MFE no está registrado', () => {
@@ -157,8 +157,8 @@ describe('replaceDependency', () => {
 
 describe('aliasPackage', () => {
   it('extrae el paquete de un alias npm con scope', () => {
-    expect(aliasPackage('npm:@josepanz/konnectere-crm-web@1.2.3-beta.1')).toBe(
-      '@josepanz/konnectere-crm-web',
+    expect(aliasPackage('npm:@konnectere/konnectere-crm-web@1.2.3-beta.1')).toBe(
+      '@konnectere/konnectere-crm-web',
     );
   });
   it('devuelve undefined si no tiene forma de alias con scope y versión', () => {

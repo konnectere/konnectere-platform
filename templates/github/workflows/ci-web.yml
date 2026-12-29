@@ -42,7 +42,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://npm.pkg.github.com
-          scope: '@josepanz'
+          scope: '@konnectere'
       # konnectere:if shell
       # Guarda de canal (ADR 0015): en PRs hacia qa/master falla si cambia un MFE a una versión de otro canal. Va dentro de
       # `verify` para quedar cubierta por el check requerido del ruleset.
@@ -146,7 +146,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://npm.pkg.github.com
-          scope: '@josepanz'
+          scope: '@konnectere'
       - name: Instalar dependencias
         if: steps.detect.outputs.enabled == 'true'
         run: pnpm install --frozen-lockfile

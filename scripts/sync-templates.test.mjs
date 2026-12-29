@@ -112,7 +112,7 @@ describe('inferRepoName', () => {
       'remote',
       'add',
       'origin',
-      'https://github.com/josepanz/konnectere-crm-bff.git',
+      'https://github.com/konnectere/konnectere-crm-bff.git',
     ]);
     expect(inferRepoName(dir)).toBe('konnectere-crm-bff');
   });
@@ -202,7 +202,7 @@ describe('CONTRIBUTING condicional', () => {
     const text = contributing({ kind: 'lib', mfe: true });
     expect(text).toContain('## Propagación de un MFE al shell');
     expect(text).not.toContain('## Propagación de MFEs al shell');
-    expect(text).not.toContain('konnectere:');
+    expect(text).not.toMatch(/(?<!@)konnectere:/);
   });
 
   it('el shell recibe una sección corta propia', () => {
@@ -210,13 +210,13 @@ describe('CONTRIBUTING condicional', () => {
     expect(text).toContain('## Propagación de MFEs al shell');
     expect(text).toContain('pnpm mfe:add');
     expect(text).not.toContain('## Propagación de un MFE al shell');
-    expect(text).not.toContain('konnectere:');
+    expect(text).not.toMatch(/(?<!@)konnectere:/);
   });
 
   it('sin --mfe ni --shell no hay sección de propagación', () => {
     const text = contributing({ kind: 'bff' });
     expect(text).not.toContain('Propagación');
-    expect(text).not.toContain('konnectere:');
+    expect(text).not.toMatch(/(?<!@)konnectere:/);
     expect(text.endsWith('plantilla).\n')).toBe(true);
   });
 });
@@ -306,7 +306,7 @@ describe('migrate (opt-in, ADR 0013)', () => {
     expect(read(target, '.github/workflows/docker.yml')).not.toContain('-migrate');
     expect(read(target, '.github/workflows/deploy.yml')).not.toContain('job/$job');
     expect(read(target, 'k8s/overlays/qa/kustomization.yaml')).not.toContain('components/migrate');
-    expect(read(target, '.github/workflows/ci.yml')).not.toContain('konnectere:');
+    expect(read(target, '.github/workflows/ci.yml')).not.toMatch(/(?<!@)konnectere:/);
   });
 
   it('se detecta por el target migrate del Dockerfile', () => {
@@ -343,10 +343,10 @@ describe('migrate (opt-in, ADR 0013)', () => {
     expect(job).toContain('image: konnectere-crm-bff-migrate');
     expect(job).toContain('name: konnectere-crm-bff-secrets');
     expect(read(target, 'k8s/components/migrate/kustomization.yaml')).toContain(
-      'newName: ghcr.io/josepanz/konnectere-crm-bff-migrate',
+      'newName: ghcr.io/konnectere/konnectere-crm-bff-migrate',
     );
     for (const file of ['ci', 'docker', 'deploy'])
-      expect(read(target, `.github/workflows/${file}.yml`)).not.toContain('konnectere:');
+      expect(read(target, `.github/workflows/${file}.yml`)).not.toMatch(/(?<!@)konnectere:/);
   });
 
   it('migrate no aplica a web', () => {
@@ -506,8 +506,8 @@ describe('endurecimiento de plantillas', () => {
     expect(plain).not.toContain('migrate-deps');
     expect(withMigrate).toContain('FROM runtime-base AS migrate');
     expect(withMigrate).toContain('FROM runtime-base AS runtime');
-    expect(withMigrate).not.toContain('konnectere:');
-    expect(plain).not.toContain('konnectere:');
+    expect(withMigrate).not.toMatch(/(?<!@)konnectere:/);
+    expect(plain).not.toMatch(/(?<!@)konnectere:/);
   });
 
   it('el Dockerfile web aplica apk upgrade como root y vuelve a USER 101', () => {
@@ -526,7 +526,7 @@ describe('endurecimiento de plantillas', () => {
     expect(plain).not.toContain('dist-remote');
     for (const text of [mfe, plain]) {
       expect(text).toContain('node scripts/check-bundle-size.mjs');
-      expect(text).not.toContain('konnectere:');
+      expect(text).not.toMatch(/(?<!@)konnectere:/);
     }
   });
 

@@ -124,8 +124,8 @@ describe('mergeWithRetry', () => {
 
 describe('parseBumpTitle', () => {
   it('extrae paquete y versión del título del bump', () => {
-    expect(parseBumpTitle('chore(mfe): @josepanz/konnectere-admin-web 1.2.3-beta.4')).toEqual({
-      package: '@josepanz/konnectere-admin-web',
+    expect(parseBumpTitle('chore(mfe): @konnectere/konnectere-admin-web 1.2.3-beta.4')).toEqual({
+      package: '@konnectere/konnectere-admin-web',
       version: '1.2.3-beta.4',
     });
   });
@@ -185,7 +185,7 @@ describe('resolveMergeState', () => {
 });
 
 describe('selectRefreshTargets', () => {
-  const title = 'chore(mfe): @josepanz/konnectere-auth-web 1.0.0-beta.2';
+  const title = 'chore(mfe): @konnectere/konnectere-auth-web 1.0.0-beta.2';
   const pr = (over) => ({
     number: 7,
     branch: 'mfe/auth-web-1.0.0-beta.2',
@@ -199,7 +199,7 @@ describe('selectRefreshTargets', () => {
       {
         number: 7,
         branch: 'mfe/auth-web-1.0.0-beta.2',
-        package: '@josepanz/konnectere-auth-web',
+        package: '@konnectere/konnectere-auth-web',
         version: '1.0.0-beta.2',
       },
     ]);

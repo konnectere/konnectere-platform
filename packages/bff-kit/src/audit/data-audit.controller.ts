@@ -1,5 +1,5 @@
 import { BadRequestException, Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
-import type { DataChangePage, RecordHistory, VerifyResult } from '@josepanz/konnectere-contracts';
+import type { DataChangePage, RecordHistory, VerifyResult } from '@konnectere/konnectere-contracts';
 import { Public } from '../session.guard.js';
 import { ServiceToService } from '../service-to-service.js';
 import { DataAuditService } from './data-audit.service.js';

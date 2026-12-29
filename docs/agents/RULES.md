@@ -22,13 +22,13 @@ Contexto de diseño: `konnectere-platform/docs/architecture.md` y `docs/adr/`.
 5. **Versiones** (verificadas 2026-12-11, estables, sin RC): typescript 7.0.2, eslint 10.17, typescript-eslint 8.75,
    vitest 5.1, zod 4.6, semantic-release 26, @nestjs/core 12.6, react 19.3, react-router 8.5, vite 8.4.
    Confirmar con `pnpm view <pkg> version`. typescript-eslint 8.75 no soporta TS 7: usar
-   `@josepanz/konnectere-eslint-config`, que trae TS 6 side-by-side (ver ADR 0008). No inventar compatibilidad.
+   `@konnectere/konnectere-eslint-config`, que trae TS 6 side-by-side (ver ADR 0008). No inventar compatibilidad.
 6. **Gitflow**: ramas largas `master` (producción, nunca `main`), `qa`, `develop`. Ramas cortas `feature/*` y
    `bugfix/*` desde `develop`; `release/*` desde `develop` hacia `qa` y `master`; `hotfix/*` desde `master` con
    back-merge a `qa` y `develop`. semantic-release: master = estable (`latest`), qa = `next` (prerelease), develop = `beta` (prerelease); imágenes: `latest`/`next`/`beta` + versión (los `-rc`/`-dev` anteriores son histórico).
    Conventional Commits + commitlint + husky + lint-staged.
-7. **Scope npm**: se publica como `@josepanz/konnectere-<nombre>` en `https://npm.pkg.github.com` y se consume con
-   alias `"@konnectere/<nombre>": "npm:@josepanz/konnectere-<nombre>@^1.0.0"` (ADR 0006). El código importa `@konnectere/*`.
+7. **Scope npm**: se publica como `@konnectere/konnectere-<nombre>` en `https://npm.pkg.github.com` y se consume con
+   alias `"@konnectere/<nombre>": "npm:@konnectere/konnectere-<nombre>@^1.0.0"` (ADR 0006). El código importa `@konnectere/*`.
 
 ## 2. Arquitectura que se debe respetar
 

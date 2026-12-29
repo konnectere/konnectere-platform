@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // Permite correr tests sin haber compilado contracts antes.
-      '@josepanz/konnectere-contracts': fileURLToPath(
+      '@konnectere/konnectere-contracts': fileURLToPath(
         new URL('../contracts/src/index.ts', import.meta.url),
       ),
     },

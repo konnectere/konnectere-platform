@@ -1,4 +1,4 @@
-import { base } from '@josepanz/konnectere-eslint-config/base';
+import { base } from '@konnectere/konnectere-eslint-config/base';
 
 // Lint de los scripts de la raíz (scripts/**); los paquetes llevan su propio eslint.config.js.
 export default [

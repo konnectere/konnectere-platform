@@ -6,7 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
-import type { ProblemDetails } from '@josepanz/konnectere-contracts';
+import type { ProblemDetails } from '@konnectere/konnectere-contracts';
 import { PROBLEM_JSON, titleFor } from './problem.js';
 import type { RequestLike } from './types.js';
 

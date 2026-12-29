@@ -49,12 +49,12 @@ Un workflow reutilizable `security.yml` (plantilla `templates/github/workflows/s
 Encender un toggle en un repo privado con GHAS (o apagarlo en uno público):
 
 ```bash
-gh variable set SECURITY_CODEQL --body true -R josepanz/<repo>
-gh variable set SECURITY_DEPENDENCY_REVIEW --body true -R josepanz/<repo>
-gh variable set SECURITY_SARIF_UPLOAD --body true -R josepanz/<repo>
-gh variable set SECURITY_SONAR --body true -R josepanz/<repo>
-gh variable set SONAR_ORG --body <organizacion> -R josepanz/<repo>
-printf '%s' "<token>" | gh secret set SONAR_TOKEN -R josepanz/<repo>
+gh variable set SECURITY_CODEQL --body true -R konnectere/<repo>
+gh variable set SECURITY_DEPENDENCY_REVIEW --body true -R konnectere/<repo>
+gh variable set SECURITY_SARIF_UPLOAD --body true -R konnectere/<repo>
+gh variable set SECURITY_SONAR --body true -R konnectere/<repo>
+gh variable set SONAR_ORG --body <organizacion> -R konnectere/<repo>
+printf '%s' "<token>" | gh secret set SONAR_TOKEN -R konnectere/<repo>
 ```
 
 La subida SARIF sólo se condiciona: el escaneo de gitleaks y Trivy corre siempre y falla igual. Los secrets no pueden usarse en `if:`:
@@ -80,4 +80,4 @@ invalida una vez al día y las capas de dependencias y build siguen cacheadas.
   `.trivyignore`) y viajan en el repo.
 - Los pins (acciones, `GITLEAKS_VERSION` + sha256, imágenes) se actualizan a mano o con Dependabot (acciones).
 - Las reglas de lint nuevas pueden requerir refactors en los repos existentes; las reglas ruidosas de sonarjs quedan en `warn`
-  (justificación en el README de `@josepanz/konnectere-eslint-config`).
+  (justificación en el README de `@konnectere/konnectere-eslint-config`).

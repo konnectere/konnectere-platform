@@ -29,9 +29,9 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@josepanz/konnectere-commitlint-config": "workspace:*",
-    "@josepanz/konnectere-eslint-config": "workspace:*",
-    "@josepanz/konnectere-prettier-config": "workspace:*",
+    "@konnectere/konnectere-commitlint-config": "workspace:*",
+    "@konnectere/konnectere-eslint-config": "workspace:*",
+    "@konnectere/konnectere-prettier-config": "workspace:*",
     "@mermaid-js/mermaid-cli": "12.2.0",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/exec": "^7.1.0",
@@ -48,7 +48,7 @@
     "vitest": "5.1.2",
     "yaml": "2.9.1"
   },
-  "prettier": "@josepanz/konnectere-prettier-config",
+  "prettier": "@konnectere/konnectere-prettier-config",
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}": "prettier --write"
   }

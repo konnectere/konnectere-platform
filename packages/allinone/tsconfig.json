@@ -1,5 +1,5 @@
 {
-  "extends": "@josepanz/konnectere-tsconfig/base.json",
+  "extends": "@konnectere/konnectere-tsconfig/base.json",
   "compilerOptions": { "rootDir": ".", "noEmit": true, "types": ["node"] },
   "include": ["src", "vitest.config.ts", "eslint.config.js"]
 }

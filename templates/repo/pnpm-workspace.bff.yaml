@@ -7,7 +7,7 @@ allowBuilds:
   esbuild: true
   prisma: true
 minimumReleaseAgeExclude:
-  - '@josepanz/*'
+  - '@konnectere/*'
 # GHSA-7589-6fvf-x4pw: `effect` llega como transitiva de prisma 7.10.1; se fuerza la versión corregida.
 # Quitar el override cuando prisma publique una versión que ya dependa de effect >= 3.22.1.
 overrides:

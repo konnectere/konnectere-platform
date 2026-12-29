@@ -13,7 +13,7 @@ import {
   hasPermission,
   type Permission,
   type PermissionMode,
-} from '@josepanz/konnectere-contracts';
+} from '@konnectere/konnectere-contracts';
 import { type AuditEventSink } from './audit/audit-events.js';
 import { actorOf, type AuditRequest } from './audit/data-audit.interceptor.js';
 import { maskIp, summarizeUserAgent } from './audit/sanitize.js';

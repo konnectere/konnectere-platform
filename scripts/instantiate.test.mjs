@@ -14,7 +14,7 @@ import {
 } from './instantiate.mjs';
 
 const B = ['konne', 'ctere'].join('');
-const O = ['jose', 'panz'].join('');
+const O = ['konne', 'ctere'].join('');
 
 function put(root, rel, content) {
   const file = join(root, ...rel.split('/'));

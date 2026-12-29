@@ -1,5 +1,5 @@
 {
-  "name": "@josepanz/konnectere-bff-kit",
+  "name": "@konnectere/konnectere-bff-kit",
   "version": "1.16.0",
   "description": "Kit NestJS para BFFs de Konnectere: sesión en Redis, guards, CSRF, X-Request-Id y problem+json",
   "license": "MIT",
@@ -32,12 +32,12 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "pnpm --filter @josepanz/konnectere-contracts build && tsc -p tsconfig.json --noEmit",
+    "typecheck": "pnpm --filter @konnectere/konnectere-contracts build && tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@josepanz/konnectere-contracts": "workspace:*",
+    "@konnectere/konnectere-contracts": "workspace:*",
     "ioredis": "6.1.1",
     "jose": "^6.3.1"
   },
@@ -48,8 +48,8 @@
     "rxjs": "^7.8.0"
   },
   "devDependencies": {
-    "@josepanz/konnectere-eslint-config": "workspace:*",
-    "@josepanz/konnectere-tsconfig": "workspace:*",
+    "@konnectere/konnectere-eslint-config": "workspace:*",
+    "@konnectere/konnectere-tsconfig": "workspace:*",
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@opentelemetry/api": "1.10.0",
@@ -71,7 +71,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/josepanz/konnectere-platform.git",
+    "url": "git+https://github.com/konnectere/konnectere-platform.git",
     "directory": "packages/bff-kit"
   },
   "bin": {

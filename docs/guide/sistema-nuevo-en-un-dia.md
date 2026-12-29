@@ -35,7 +35,7 @@ etapa 7) y `openssl` (clave de la aserción del actor).
 ```bash
 mkdir ecosistema && cd ecosistema
 # knx:new copia los repos de aplicación desde la carpeta padre de platform (o --source <carpeta>)
-for r in platform shell auth-bff admin-bff admin-web content content-web; do gh repo clone josepanz/konnectere-$r; done
+for r in platform shell auth-bff admin-bff admin-web content content-web; do gh repo clone konnectere/konnectere-$r; done
 cd konnectere-platform
 env "npm_config_//npm.pkg.github.com/:_authToken=$(gh auth token)" pnpm install
 ```
@@ -364,7 +364,7 @@ REDIS_URL=redis://localhost:6379 ALLINONE_SERVE_SHELL=../acme-shell/dist SHELL__
 En `acme-orders-web` (y en el shell):
 
 ```bash
-pnpm add -D @konnectere/e2e-kit@npm:@josepanz/konnectere-e2e-kit@<versión> @playwright/test
+pnpm add -D @konnectere/e2e-kit@npm:@konnectere/konnectere-e2e-kit@<versión> @playwright/test
 pnpm exec playwright install chromium
 cp node_modules/@konnectere/e2e-kit/templates/playwright.config.ts .
 ```

@@ -56,11 +56,11 @@ export function distTagFor(version) {
 }
 
 /**
- * Paquetes que pueden ir a npmjs: solo los del kit (`@josepanz/konnectere-*`). Los módulos que una solución genera a
+ * Paquetes que pueden ir a npmjs: solo los del kit (`@konnectere/konnectere-*`). Los módulos que una solución genera a
  * partir de konnectere (p. ej. un backoffice) se adaptan para esa solución y viven solo en GitHub Packages privado,
  * aunque alguien cargue NPM_TOKEN y PUBLISH_NPMJS en su repo.
  */
-export const NPMJS_ALLOWED_NAME = /^@josepanz\/konnectere-[a-z0-9-]+$/;
+export const NPMJS_ALLOWED_NAME = /^@konnectere\/konnectere-[a-z0-9-]+$/;
 
 export function npmjsAllowed(name) {
   return NPMJS_ALLOWED_NAME.test(name);
@@ -71,14 +71,14 @@ export function npmjsEnabled(env) {
   return env.PUBLISH_NPMJS?.trim().toLowerCase() === 'true' && Boolean(env.NPM_TOKEN);
 }
 
-/** Scope de un nombre de paquete (`@josepanz/x` -> `@josepanz`), o `undefined` si no tiene. */
+/** Scope de un nombre de paquete (`@konnectere/x` -> `@konnectere`), o `undefined` si no tiene. */
 export function scopeOf(name) {
   return name.startsWith('@') ? name.split('/')[0] : undefined;
 }
 
 /**
  * package.json para publicar en npmjs: mismo contenido con `publishConfig` público hacia npmjs. Incluye el registro del
- * scope porque el `.npmrc` mapea `@josepanz` a GitHub Packages y ese mapeo gana sobre `registry`.
+ * scope porque el `.npmrc` mapea `@konnectere` a GitHub Packages y ese mapeo gana sobre `registry`.
  */
 export function withNpmjsPublishConfig(pkg) {
   const scope = scopeOf(pkg.name);
@@ -185,7 +185,7 @@ async function publishNpmjsIn(opts, tmp) {
     .filter((name) => !npmjsAllowed(name));
   if (denied.length > 0) {
     console.error(
-      `npmjs solo publica paquetes del kit (@josepanz/konnectere-*); no se publica: ${denied.join(', ')}. ` +
+      `npmjs solo publica paquetes del kit (@konnectere/konnectere-*); no se publica: ${denied.join(', ')}. ` +
         'Los módulos de una solución quedan en GitHub Packages privado.',
     );
     return 2;

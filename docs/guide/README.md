@@ -1,7 +1,7 @@
 # Guía técnica de konnectere-platform
 
 Índice de la documentación de los paquetes compartidos y de los scripts de tooling del repo.
-Los paquetes se publican como `@josepanz/konnectere-*` y se consumen con el alias `@konnectere/*`.
+Los paquetes se publican como `@konnectere/konnectere-*` y se consumen con el alias `@konnectere/*`.
 
 ## Paquetes compartidos
 
