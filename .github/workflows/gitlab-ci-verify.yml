@@ -6,7 +6,7 @@
 # (KUBE_CONFIG_B64; el flujo de deploy se ejecuta contra kind en k8s-verify.yml) y mfe-notify/mfe-bump (tokens de GitLab).
 name: GitLab CI (gitlab-ci-local)
 
-# Credenciales: las dependencias @josepanz y las imágenes de ghcr son privadas y el GITHUB_TOKEN de este repo no puede leer los
+# Credenciales: las dependencias @konnectere y las imágenes de ghcr son privadas y el GITHUB_TOKEN de este repo no puede leer los
 # paquetes de otros repos. Hace falta el secret PACKAGES_TOKEN (PAT con read:packages): en este repo, o heredado de quien llame
 # a este workflow (workflow_call; ver templates/github/workflows/platform-verify.yml, que usa el secret del repo del shell).
 # Sin credencial el job se omite (no falla) y lo deja anotado.
@@ -69,12 +69,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: josepanz/konnectere-platform
+          repository: konnectere/konnectere-platform
           ref: ${{ inputs.platform_ref || github.head_ref || github.ref_name }}
           path: platform
       - uses: actions/checkout@v7
         with:
-          repository: josepanz/${{ matrix.repo }}
+          repository: konnectere/${{ matrix.repo }}
           ref: develop
           fetch-depth: 0
           path: target
@@ -106,8 +106,8 @@ jobs:
           git diff --cached --quiet || git -c user.name=verify -c user.email=verify@example.invalid commit -qm 'chore: plantilla de GitLab a verificar'
       - name: Comprobar acceso a GitHub Packages
         run: |
-          code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${NODE_AUTH_TOKEN}" 'https://npm.pkg.github.com/@josepanz%2Fkonnectere-ui')"
-          echo "GitHub Packages (@josepanz/konnectere-ui): HTTP ${code}"
+          code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${NODE_AUTH_TOKEN}" 'https://npm.pkg.github.com/@konnectere%2Fkonnectere-ui')"
+          echo "GitHub Packages (@konnectere/konnectere-ui): HTTP ${code}"
           [ "$code" = 200 ] || { echo "::error::PACKAGES_TOKEN sin acceso de lectura a los paquetes"; exit 1; }
       - name: Listar y renderizar (--list / --preview)
         working-directory: target

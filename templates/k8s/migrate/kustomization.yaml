@@ -6,5 +6,5 @@ resources:
   - job-migrate.yaml
 images:
   - name: app-migrate
-    newName: ghcr.io/josepanz/app-migrate
+    newName: ghcr.io/konnectere/app-migrate
     newTag: 0.0.0

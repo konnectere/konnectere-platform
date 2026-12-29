@@ -1,7 +1,7 @@
 /**
  * Arranque temprano de OpenTelemetry, antes de importar la app (necesario para instrumentar ESM):
  *
- *   node --import @josepanz/konnectere-bff-kit/telemetry/register dist/main.js
+ *   node --import @konnectere/konnectere-bff-kit/telemetry/register dist/main.js
  *
  * Sin `OTEL_ENABLED=true` no carga nada. El `TelemetryModule` de la app reutiliza este SDK y lo apaga.
  */

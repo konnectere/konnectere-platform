@@ -4,15 +4,15 @@
 >
 > Guía maestra del ecosistema (visión, de cero a local, BFF y MFE nuevos, CI/CD, k8s, seguridad, glosario): [docs/guia/guia-implementacion.md](docs/guia/guia-implementacion.md) · PDF: `pnpm docs:pdf`
 
-[![CI](https://github.com/josepanz/konnectere-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/josepanz/konnectere-platform/actions/workflows/ci.yml)
-[![Release](https://github.com/josepanz/konnectere-platform/actions/workflows/release.yml/badge.svg)](https://github.com/josepanz/konnectere-platform/actions/workflows/release.yml)
+[![CI](https://github.com/konnectere/konnectere-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/konnectere/konnectere-platform/actions/workflows/ci.yml)
+[![Release](https://github.com/konnectere/konnectere-platform/actions/workflows/release.yml/badge.svg)](https://github.com/konnectere/konnectere-platform/actions/workflows/release.yml)
 ![node](https://img.shields.io/badge/node-%3E%3D24-339933)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 > **English (short):** Konnectere is a generic micro-frontend platform for internal systems (ERP/CRM/back-office).
 > This repo holds the shared **MFE contract** (`KonnectereModule`), the **BFF kit** for NestJS, shared lint/TS/prettier/commitlint
 > configs, CI/CD + Docker + Kubernetes **templates**, the local **docker-compose** stack (Postgres, Redis, Keycloak, Mailpit),
-> ADRs and the canonical agent rules. Packages are published to GitHub Packages as `@josepanz/konnectere-*` and consumed
+> ADRs and the canonical agent rules. Packages are published to GitHub Packages as `@konnectere/konnectere-*` and consumed
 > through a pnpm alias as `@konnectere/*`.
 
 Konnectere es una plataforma genérica de **micro frontends (MFE)** para sistemas internos (ERP, CRM, backoffice).
@@ -21,39 +21,39 @@ propio BFF NestJS. Este repo es la base común del ecosistema.
 
 ## Mapa del ecosistema
 
-| Repo                                                                         | Rol                                                                                                  | Tipo | Puerto                                                                   | Paquete npm / imagen                                                                                                  |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| [konnectere-platform](https://github.com/josepanz/konnectere-platform)       | Contratos, configs compartidas, plantillas, compose, ADRs, reglas de agentes (este repo)             | lib  | — (compose: Postgres 5432, Redis 6379, Keycloak 8081, Mailpit 1025/8025) | `@josepanz/konnectere-contracts`, `-bff-kit`, `-eslint-config`, `-tsconfig`, `-prettier-config`, `-commitlint-config` |
-| [konnectere-ui](https://github.com/josepanz/konnectere-ui)                   | Design system (Tailwind 4, Radix, Storybook)                                                         | lib  | 6006 (Storybook)                                                         | `@josepanz/konnectere-ui`                                                                                             |
-| [konnectere-shell](https://github.com/josepanz/konnectere-shell)             | Host React que compone los MFEs                                                                      | app  | 8080 (imagen); 5173 (`pnpm dev`)                                         | `ghcr.io/josepanz/konnectere-shell`                                                                                   |
-| [konnectere-auth-web](https://github.com/josepanz/konnectere-auth-web)       | MFE de autenticación                                                                                 | mfe  | 5173 (dev standalone)                                                    | `@josepanz/konnectere-auth-web`                                                                                       |
-| [konnectere-auth-bff](https://github.com/josepanz/konnectere-auth-bff)       | BFF OIDC: sesión en Redis y cookie `knx_sid`                                                         | bff  | 3001                                                                     | `ghcr.io/josepanz/konnectere-auth-bff`                                                                                |
-| [konnectere-admin-web](https://github.com/josepanz/konnectere-admin-web)     | MFE de administración de usuarios y roles                                                            | mfe  | 5173 (dev standalone)                                                    | `@josepanz/konnectere-admin-web`                                                                                      |
-| [konnectere-admin-bff](https://github.com/josepanz/konnectere-admin-bff)     | BFF de administración (Keycloak Admin API + auditoría)                                               | bff  | 3002                                                                     | `ghcr.io/josepanz/konnectere-admin-bff`                                                                               |
-| [konnectere-crm-web](https://github.com/josepanz/konnectere-crm-web)         | MFE de CRM                                                                                           | mfe  | 5173 (dev standalone)                                                    | `@josepanz/konnectere-crm-web`                                                                                        |
-| [konnectere-crm-bff](https://github.com/josepanz/konnectere-crm-bff)         | BFF de CRM                                                                                           | bff  | 3003                                                                     | `ghcr.io/josepanz/konnectere-crm-bff`                                                                                 |
-| [konnectere-content](https://github.com/josepanz/konnectere-content)         | Servicio de comunicaciones (email, SMS, push), plantillas y centro de notificaciones (BFF + API M2M) | bff  | 3004                                                                     | `ghcr.io/josepanz/konnectere-content`                                                                                 |
-| [konnectere-content-web](https://github.com/josepanz/konnectere-content-web) | MFE de administración de plantillas, mensajes y notificaciones                                       | mfe  | 5173 (dev standalone)                                                    | `@josepanz/konnectere-content-web`                                                                                    |
+| Repo                                                                           | Rol                                                                                                  | Tipo | Puerto                                                                   | Paquete npm / imagen                                                                                                    |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| [konnectere-platform](https://github.com/konnectere/konnectere-platform)       | Contratos, configs compartidas, plantillas, compose, ADRs, reglas de agentes (este repo)             | lib  | — (compose: Postgres 5432, Redis 6379, Keycloak 8081, Mailpit 1025/8025) | `@konnectere/konnectere-contracts`, `-bff-kit`, `-eslint-config`, `-tsconfig`, `-prettier-config`, `-commitlint-config` |
+| [konnectere-ui](https://github.com/konnectere/konnectere-ui)                   | Design system (Tailwind 4, Radix, Storybook)                                                         | lib  | 6006 (Storybook)                                                         | `@konnectere/konnectere-ui`                                                                                             |
+| [konnectere-shell](https://github.com/konnectere/konnectere-shell)             | Host React que compone los MFEs                                                                      | app  | 8080 (imagen); 5173 (`pnpm dev`)                                         | `ghcr.io/konnectere/konnectere-shell`                                                                                   |
+| [konnectere-auth-web](https://github.com/konnectere/konnectere-auth-web)       | MFE de autenticación                                                                                 | mfe  | 5173 (dev standalone)                                                    | `@konnectere/konnectere-auth-web`                                                                                       |
+| [konnectere-auth-bff](https://github.com/konnectere/konnectere-auth-bff)       | BFF OIDC: sesión en Redis y cookie `knx_sid`                                                         | bff  | 3001                                                                     | `ghcr.io/konnectere/konnectere-auth-bff`                                                                                |
+| [konnectere-admin-web](https://github.com/konnectere/konnectere-admin-web)     | MFE de administración de usuarios y roles                                                            | mfe  | 5173 (dev standalone)                                                    | `@konnectere/konnectere-admin-web`                                                                                      |
+| [konnectere-admin-bff](https://github.com/konnectere/konnectere-admin-bff)     | BFF de administración (Keycloak Admin API + auditoría)                                               | bff  | 3002                                                                     | `ghcr.io/konnectere/konnectere-admin-bff`                                                                               |
+| [konnectere-crm-web](https://github.com/konnectere/konnectere-crm-web)         | MFE de CRM                                                                                           | mfe  | 5173 (dev standalone)                                                    | `@konnectere/konnectere-crm-web`                                                                                        |
+| [konnectere-crm-bff](https://github.com/konnectere/konnectere-crm-bff)         | BFF de CRM                                                                                           | bff  | 3003                                                                     | `ghcr.io/konnectere/konnectere-crm-bff`                                                                                 |
+| [konnectere-content](https://github.com/konnectere/konnectere-content)         | Servicio de comunicaciones (email, SMS, push), plantillas y centro de notificaciones (BFF + API M2M) | bff  | 3004                                                                     | `ghcr.io/konnectere/konnectere-content`                                                                                 |
+| [konnectere-content-web](https://github.com/konnectere/konnectere-content-web) | MFE de administración de plantillas, mensajes y notificaciones                                       | mfe  | 5173 (dev standalone)                                                    | `@konnectere/konnectere-content-web`                                                                                    |
 
-Los puertos de los BFF son los de su `PORT` en `.env.template`; el 5173 de los MFE y del shell en desarrollo es el de `vite`. Las imágenes de shell y BFF se publican en `ghcr.io/josepanz/<repo>` (workflow Docker); las librerías y los MFE se publican como paquete npm.
+Los puertos de los BFF son los de su `PORT` en `.env.template`; el 5173 de los MFE y del shell en desarrollo es el de `vite`. Las imágenes de shell y BFF se publican en `ghcr.io/konnectere/<repo>` (workflow Docker); las librerías y los MFE se publican como paquete npm.
 
 Arquitectura completa: [ARCHITECTURE.md](./ARCHITECTURE.md) · decisiones: [docs/adr](./docs/adr).
 
 ## Contenido de este repo
 
-| Ruta                                                     | Contenido                                                                                                                                   |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/contracts`                                     | `@josepanz/konnectere-contracts`: `KonnectereModule`, `defineModule`, permisos, `HttpClient`, `EventBus`, registro de remotes, problem+json |
-| `packages/bff-kit`                                       | `@josepanz/konnectere-bff-kit`: `SessionModule`, `SessionGuard`, `@RequirePermissions`, `CsrfGuard`, `X-Request-Id`, `ProblemDetailsFilter` |
-| `packages/allinone`                                      | `@josepanz/konnectere-allinone`: host que monta varios BFF (`createApp`) y el shell en un solo proceso (free tier)                          |
-| `packages/e2e-kit`                                       | `@josepanz/konnectere-e2e-kit`: fixtures y helpers de Playwright (sesión sin IdP, page object del shell, mocks, a11y)                       |
-| `packages/eslint-config`                                 | Presets flat `base`, `react`, `nest` (con SonarJS y límites de complejidad)                                                                 |
-| `packages/tsconfig`                                      | `base.json`, `react-lib.json`, `react-app.json`, `nest.json`                                                                                |
-| `packages/prettier-config`, `packages/commitlint-config` | Formato y conventional commits                                                                                                              |
-| `templates/`                                             | Workflows GitHub, `.gitlab-ci.yml`, Dockerfiles, nginx, k8s (kustomize), docs, reglas de agentes                                            |
-| `scripts/`                                               | `sync-templates`, `enable-security-features`, `apply-rulesets`, `check-bundle-size`, `mfe/{notify,bump,drift}`                              |
-| `compose/`                                               | Postgres 18, Redis 8, Keycloak con realm `konnectere`, Mailpit                                                                              |
-| `docs/agents/RULES.md`                                   | Reglas canónicas para quien implemente los demás repos                                                                                      |
+| Ruta                                                     | Contenido                                                                                                                                     |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/contracts`                                     | `@konnectere/konnectere-contracts`: `KonnectereModule`, `defineModule`, permisos, `HttpClient`, `EventBus`, registro de remotes, problem+json |
+| `packages/bff-kit`                                       | `@konnectere/konnectere-bff-kit`: `SessionModule`, `SessionGuard`, `@RequirePermissions`, `CsrfGuard`, `X-Request-Id`, `ProblemDetailsFilter` |
+| `packages/allinone`                                      | `@konnectere/konnectere-allinone`: host que monta varios BFF (`createApp`) y el shell en un solo proceso (free tier)                          |
+| `packages/e2e-kit`                                       | `@konnectere/konnectere-e2e-kit`: fixtures y helpers de Playwright (sesión sin IdP, page object del shell, mocks, a11y)                       |
+| `packages/eslint-config`                                 | Presets flat `base`, `react`, `nest` (con SonarJS y límites de complejidad)                                                                   |
+| `packages/tsconfig`                                      | `base.json`, `react-lib.json`, `react-app.json`, `nest.json`                                                                                  |
+| `packages/prettier-config`, `packages/commitlint-config` | Formato y conventional commits                                                                                                                |
+| `templates/`                                             | Workflows GitHub, `.gitlab-ci.yml`, Dockerfiles, nginx, k8s (kustomize), docs, reglas de agentes                                              |
+| `scripts/`                                               | `sync-templates`, `enable-security-features`, `apply-rulesets`, `check-bundle-size`, `mfe/{notify,bump,drift}`                                |
+| `compose/`                                               | Postgres 18, Redis 8, Keycloak con realm `konnectere`, Mailpit                                                                                |
+| `docs/agents/RULES.md`                                   | Reglas canónicas para quien implemente los demás repos                                                                                        |
 
 ## Quick start
 
@@ -79,12 +79,12 @@ docker compose -f compose/docker-compose.yml up -d     # profiles: infra | idp |
 ## Consumir los paquetes
 
 Los paquetes son **privados** (GitHub Packages del usuario; **no es una librería npm pública**). Se publican con scope
-`@josepanz` porque GitHub exige scope = owner. Se consumen con un **alias pnpm** para que el código importe `@konnectere/*` ([ADR 0006](./docs/adr/0006-scope-npm-alias.md)).
+`@konnectere` porque GitHub exige scope = owner. Se consumen con un **alias pnpm** para que el código importe `@konnectere/*` ([ADR 0006](./docs/adr/0006-scope-npm-alias.md)).
 
 `.npmrc` del repo consumidor:
 
 ```ini
-@josepanz:registry=https://npm.pkg.github.com
+@konnectere:registry=https://npm.pkg.github.com
 ```
 
 Credencial: **no** va en el `.npmrc` del repo (pnpm 12 ignora `${NODE_AUTH_TOKEN}` en el `.npmrc` de proyecto). En local,
@@ -108,11 +108,11 @@ En GitHub Actions, `actions/setup-node` con `registry-url` y `scope` + `NODE_AUT
 ```json
 {
   "dependencies": {
-    "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.0.0"
+    "@konnectere/contracts": "npm:@konnectere/konnectere-contracts@^1.0.0"
   },
   "devDependencies": {
-    "@josepanz/konnectere-eslint-config": "^1.0.0",
-    "@josepanz/konnectere-tsconfig": "^1.0.0"
+    "@konnectere/konnectere-eslint-config": "^1.0.0",
+    "@konnectere/konnectere-tsconfig": "^1.0.0"
   }
 }
 ```
@@ -130,8 +130,8 @@ El primer release crea el paquete en GitHub Packages; si `master`, `qa` y `devel
 ## Onboarding de un repo nuevo
 
 ```bash
-gh repo create josepanz/<repo> --private --source . --description "..."
-printf '%s' "$(gh auth token)" | gh secret set PACKAGES_TOKEN -R josepanz/<repo>
+gh repo create konnectere/<repo> --private --source . --description "..."
+printf '%s' "$(gh auth token)" | gh secret set PACKAGES_TOKEN -R konnectere/<repo>
 # sincronizar plantillas (ver flags abajo) y pushear master primero, luego qa y develop
 node konnectere-platform/scripts/sync-templates.mjs <ruta> --kind web|lib|bff [--mfe | --shell] [--migrate] [--name <repo>] [--module <id>] [--dry-run]
 node konnectere-platform/scripts/enable-security-features.mjs <repo>    # alertas, security fixes, Actions, sólo merge commit
@@ -151,7 +151,7 @@ siempre gitleaks, Trivy (`fs` y, en `docker.yml`, `image` antes del push) y jscp
 subida SARIF y SonarCloud corren si el repo es público o si la variable del repo vale `true`:
 
 ```bash
-gh variable set SECURITY_CODEQL --body true -R josepanz/<repo>   # también SECURITY_DEPENDENCY_REVIEW, SECURITY_SARIF_UPLOAD, SECURITY_SONAR
+gh variable set SECURITY_CODEQL --body true -R konnectere/<repo>   # también SECURITY_DEPENDENCY_REVIEW, SECURITY_SARIF_UPLOAD, SECURITY_SONAR
 ```
 
 La calidad (SonarJS, complejidad, tamaño) vive en `@konnectere/eslint-config` (ver su README).
@@ -184,7 +184,7 @@ node scripts/apply-rulesets.mjs --all
 CI: `pnpm audit --audit-level=high --prod=false` antes del build. `pnpm-workspace.yaml` de BFF fuerza
 `overrides: { effect: '>=3.22.1 <4' }` (GHSA-7589-6fvf-x4pw, transitiva de prisma 7.10.1). Un advisory sin fix se ignora con
 `auditConfig.ignoreGhsas` y justificación (ver `templates/docs/SECURITY.md`). Dependabot (semanal, hacia `develop`, grupos
-minor/patch, ignora `@josepanz/*` y `@konnectere/*`) y auto-merge de patch/minor con merge commit: ver
+minor/patch, ignora `@konnectere/*` y `@konnectere/*`) y auto-merge de patch/minor con merge commit: ver
 [ADR 0012](./docs/adr/0012-cadena-de-suministro.md).
 
 ## Verificación real de GitLab CI y Kubernetes
@@ -194,7 +194,7 @@ Dos workflows reutilizables ejecutan de verdad lo que las plantillas solo descri
 - `gitlab-ci-verify.yml`: corre `templates/gitlab/.gitlab-ci.yml` con [gitlab-ci-local](https://github.com/firecow/gitlab-ci-local) contra un repo de cada tipo (ui, crm-web, shell, crm-bff, content): lint, audit, gitleaks, trivy:fs, jscpd, test, build y los `docker build` del job `docker`. Se omiten (y se validan con `--preview`) release, push a registry, trivy:image, sonarcloud, deploy y mfe-notify/mfe-bump: necesitan credenciales o un registry real.
 - `k8s-verify.yml`: cluster kind (con Calico) + Postgres, Redis y Keycloak con el realm del ecosistema; despliega con el paso de `deploy.yml` de cada repo (kustomize real, imágenes de ghcr, Job de migración borrado y reaplicado), valida limits, probes y NetworkPolicy, y hace smoke HTTP y login OIDC.
 
-Las dependencias `@josepanz` y las imágenes de ghcr son privadas y el `GITHUB_TOKEN` de este repo no lee los paquetes de otros repos: hace falta el secret `PACKAGES_TOKEN` (PAT con `read:packages`) en este repo o heredado de quien llame. La plantilla `platform-verify.yml` (solo en el shell) los invoca con el secret del shell (`workflow_dispatch`). Sin credencial los jobs se omiten.
+Las dependencias `@konnectere` y las imágenes de ghcr son privadas y el `GITHUB_TOKEN` de este repo no lee los paquetes de otros repos: hace falta el secret `PACKAGES_TOKEN` (PAT con `read:packages`) en este repo o heredado de quien llame. La plantilla `platform-verify.yml` (solo en el shell) los invoca con el secret del shell (`workflow_dispatch`). Sin credencial los jobs se omiten.
 
 ## Propagación de un MFE al shell
 
@@ -205,7 +205,7 @@ Destino: beta/develop -> `develop`, next/qa -> `qa`, latest/master -> `master`. 
 workflow Release) -> `repository_dispatch` `mfe-release` -> `mfe-bump.yml` (shell). Si el MFE no está registrado en el shell
 falla con un mensaje: hay que usar `pnpm mfe:add` primero. Detalle y motivos: [ADR 0011](./docs/adr/0011-propagacion-mfe-al-shell.md).
 
-Reporte de atraso (apagado): en el shell, `gh variable set MFE_DRIFT_REPORT -b true -R josepanz/<shell>`; `mfe-drift-report.yml`
+Reporte de atraso (apagado): en el shell, `gh variable set MFE_DRIFT_REPORT -b true -R konnectere/<shell>`; `mfe-drift-report.yml`
 corre cada lunes, compara versión instalada vs dist-tag del canal por rama y mantiene un issue `mfe-drift`.
 
 ## Presupuesto de bundle
@@ -218,7 +218,7 @@ comenta (o actualiza) una tabla con la diferencia contra la última corrida verd
 
 Las plantillas ya optimizan: `concurrency` con `cancel-in-progress` (excepto release y deploy), cache de pnpm y de Docker
 (`type=gha`), E2E sólo en PRs y en push a `qa`/`master`, `verify` siempre reportado (sin `paths-ignore`, los PRs solo-docs no quedan bloqueados) y sin push+PR duplicado en ramas cortas.
-Ver el consumo: `gh api /users/josepanz/settings/billing/actions` (si responde 404 o 410, usar la página web:
+Ver el consumo: `gh api /orgs/konnectere/settings/billing/actions` (si responde 404 o 410, usar la página web:
 GitHub > Settings > Billing and plans > Usage).
 
 ## Crear un MFE nuevo en 3 pasos

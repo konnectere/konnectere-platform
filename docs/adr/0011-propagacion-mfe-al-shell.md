@@ -33,7 +33,7 @@ Flujo:
    payload `{package, version, channel, mode}`) al repo del shell con el secret `PACKAGES_TOKEN` (scope `repo`).
 2. `mfe-bump.yml` (en el shell, también `workflow_dispatch` manual) usa `concurrency: mfe-bump-<destino>-<paquete>` sin cancelar (ver "Concurrencia"),
    crea `mfe/<id>-web-<versión>` desde la rama destino, instala la versión exacta con el alias
-   `@konnectere/<id>-web@npm:@josepanz/konnectere-<id>-web@<versión>`, commitea `chore(mfe): <paquete> <versión>` y abre el PR
+   `@konnectere/<id>-web@npm:@konnectere/konnectere-<id>-web@<versión>`, commitea `chore(mfe): <paquete> <versión>` y abre el PR
    (si ya hay uno abierto del mismo paquete hacia el mismo destino, lo actualiza). En `auto-merge` consulta los checks con
    `gh` y mergea con merge commit (el auto-merge nativo no existe en repos privados del plan Free).
 3. Si el MFE no está registrado en el shell el bump **no lo registra**: falla indicando que primero hay que usar `pnpm mfe:add`.

@@ -7,7 +7,7 @@ import {
   type VerifyFailure,
   type VerifyResult,
   diffFields,
-} from '@josepanz/konnectere-contracts';
+} from '@konnectere/konnectere-contracts';
 import {
   type AuditContext,
   applyAuditContext,

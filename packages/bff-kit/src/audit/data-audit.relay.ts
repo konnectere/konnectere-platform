@@ -6,7 +6,7 @@ import {
   type OnModuleDestroy,
   type OnModuleInit,
 } from '@nestjs/common';
-import type { DataChange } from '@josepanz/konnectere-contracts';
+import type { DataChange } from '@konnectere/konnectere-contracts';
 import type { DataAuditConfig } from './config.js';
 import { DataAuditService, type RelayCursor } from './data-audit.service.js';
 import {

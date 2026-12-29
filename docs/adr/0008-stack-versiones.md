@@ -25,7 +25,7 @@ Versiones verificadas el 2026-12-11 (últimas estables, sin RC).
   `contracts` y `bff-kit`, incluyendo decoradores experimentales y `emitDecoratorMetadata` de NestJS.
 - **typescript-eslint 8.75.0 no soporta TS 7**: al cargar con `typescript@7` aborta con
   `typescript-eslint does not support TS 7.0` (seguimiento en typescript-eslint#10940; su peer es `typescript >=4.8.4 <6.1.0`).
-- Solución adoptada (ejecución side-by-side): `@josepanz/konnectere-eslint-config` declara `typescript@6.0.3` como
+- Solución adoptada (ejecución side-by-side): `@konnectere/konnectere-eslint-config` declara `typescript@6.0.3` como
   **dependencia propia**, de modo que typescript-eslint resuelve la API de TS 6 mientras cada paquete compila con TS 7.
   `pnpm peers check` informa el peer de typescript-eslint como no satisfecho por TS 7 en ese paquete; es esperado.
   Se retira esta solución cuando typescript-eslint soporte TS >= 7.1.

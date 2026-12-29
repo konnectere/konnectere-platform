@@ -3,7 +3,7 @@
 // "sólo merge commit" con borrado de rama al mergear. En repos PÚBLICOS activa además secret scanning nativo y push
 // protection (gratis sólo ahí, ADR 0014); en privados no los toca. Idempotente: sólo escribe lo que falta.
 // Uso: node scripts/enable-security-features.mjs <repo...|--all> [--dry-run]
-//   <repo> = nombre (owner josepanz) u owner/repo. Requiere `gh` autenticado con permisos de admin del repo.
+//   <repo> = nombre (owner konnectere) u owner/repo. Requiere `gh` autenticado con permisos de admin del repo.
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

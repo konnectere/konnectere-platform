@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { describeViolation, findViolations, versionChannel } from './channel-guard.mjs';
 
 const dep = (version) => ({
-  dependencies: { '@konnectere/crm-web': `npm:@josepanz/konnectere-crm-web@${version}` },
+  dependencies: { '@konnectere/crm-web': `npm:@konnectere/konnectere-crm-web@${version}` },
 });
 
 describe('versionChannel', () => {
@@ -53,7 +53,7 @@ describe('findViolations', () => {
     const head = {
       dependencies: {
         react: '19.0.0-beta.1',
-        '@konnectere/ui': 'npm:@josepanz/konnectere-ui@^1.0.2',
+        '@konnectere/ui': 'npm:@konnectere/konnectere-ui@^1.0.2',
       },
     };
     expect(findViolations({ target: 'master', base: {}, head })).toEqual([]);

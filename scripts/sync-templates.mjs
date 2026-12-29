@@ -319,7 +319,7 @@ function personalize(
       out = out
         .replace(/(?<=[nN]ame: )app(?=[-\s},]|$)/gm, name)
         .replace(/(?<=image: )app(-migrate)?$/gm, (_m, suffix) => `${name}${suffix ?? ''}`)
-        .replace(/ghcr\.io\/josepanz\/app\b/g, `${config.imageRegistry}/${name}`);
+        .replace(/ghcr\.io\/konnectere\/app\b/g, `${config.imageRegistry}/${name}`);
     }
     if (module) out = out.replaceAll('/api/mod/', `/api/${module}/`);
   }

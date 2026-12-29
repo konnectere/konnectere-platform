@@ -51,7 +51,7 @@ export function generateExample(dir, tarballs) {
     join(dir, 'pnpm-workspace.yaml'),
     [
       'overrides:',
-      `  '@josepanz/konnectere-contracts': '${file('contracts')}'`,
+      `  '@konnectere/konnectere-contracts': '${file('contracts')}'`,
       'allowBuilds:',
       "  '@swc/core': true",
       '  esbuild: true',

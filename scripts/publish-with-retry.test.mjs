@@ -32,9 +32,9 @@ describe('publish-with-retry', () => {
     expect(distTagFor('1.16.0-next.1')).toBe('next');
   });
   it('npmjs solo publica paquetes del kit, nunca módulos de una solución', () => {
-    expect(npmjsAllowed('@josepanz/konnectere-bff-kit')).toBe(true);
-    expect(npmjsAllowed('@josepanz/konnectere-admin-web')).toBe(true);
-    expect(npmjsAllowed('@josepanz/acme-backoffice-web')).toBe(false);
+    expect(npmjsAllowed('@konnectere/konnectere-bff-kit')).toBe(true);
+    expect(npmjsAllowed('@konnectere/konnectere-admin-web')).toBe(true);
+    expect(npmjsAllowed('@konnectere/acme-backoffice-web')).toBe(false);
     expect(npmjsAllowed('@acme/konnectere-bff-kit')).toBe(false);
     expect(npmjsAllowed('konnectere-bff-kit')).toBe(false);
   });
@@ -46,26 +46,26 @@ describe('publish-with-retry', () => {
   });
   it('publishConfig y entorno apuntan el scope a npmjs con acceso público', () => {
     const pkg = {
-      name: '@josepanz/konnectere-ui',
+      name: '@konnectere/konnectere-ui',
       version: '1.1.0',
       publishConfig: { registry: 'https://npm.pkg.github.com', access: 'restricted' },
     };
-    expect(scopeOf(pkg.name)).toBe('@josepanz');
+    expect(scopeOf(pkg.name)).toBe('@konnectere');
     expect(withNpmjsPublishConfig(pkg).publishConfig).toEqual({
       registry: 'https://registry.npmjs.org/',
-      '@josepanz:registry': 'https://registry.npmjs.org/',
+      '@konnectere:registry': 'https://registry.npmjs.org/',
       access: 'public',
     });
     expect(withNpmjsPublishConfig(pkg).version).toBe('1.1.0');
     const env = npmjsEnv({ NPM_TOKEN: 'tok', PATH: 'x' }, pkg.name, 'cfg/.npmrc');
     expect(env.NPM_CONFIG_USERCONFIG).toBe('cfg/.npmrc');
-    expect(env['npm_config_@josepanz:registry']).toBe('https://registry.npmjs.org/');
+    expect(env['npm_config_@konnectere:registry']).toBe('https://registry.npmjs.org/');
     expect(env.NPM_TOKEN).toBe('tok');
     expect(env.PATH).toBe('x');
   });
   it('el .npmrc temporal referencia ${NPM_TOKEN} sin guardar el valor', () => {
-    const rc = npmjsUserConfig('@josepanz/konnectere-ui');
-    expect(rc).toContain('@josepanz:registry=https://registry.npmjs.org/');
+    const rc = npmjsUserConfig('@konnectere/konnectere-ui');
+    expect(rc).toContain('@konnectere:registry=https://registry.npmjs.org/');
     expect(rc).toContain('//registry.npmjs.org/:_authToken=${NPM_TOKEN}');
     expect(rc).not.toMatch(/npm_[A-Za-z0-9]{20,}/);
   });
