@@ -6,3 +6,6 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - eslint-scope@9.1.3
   - eslint@10.17.0
+# GHSA-8862-65x6-997w / GHSA-25qv-j4h4-x525: ws transitivo de puppeteer (solo herramientas de docs).
+overrides:
+  ws: ^8.23.4

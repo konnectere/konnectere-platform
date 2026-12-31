@@ -70,7 +70,7 @@ jobs:
       PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
       REPOS: konnectere-content konnectere-auth-bff konnectere-admin-bff konnectere-crm-bff konnectere-shell
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: konnectere/konnectere-platform
           ref: ${{ inputs.platform_ref || github.head_ref || github.ref_name }}
@@ -79,7 +79,7 @@ jobs:
         run: |
           mkdir repos
           for r in $REPOS; do git clone --quiet --depth 1 --branch "$CHANNEL" "https://github.com/konnectere/$r.git" "repos/$r"; done
-      - uses: helm/kind-action@v1.15.2
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
           cluster_name: konnectere
           config: platform/compose/k8s/kind-config.yaml

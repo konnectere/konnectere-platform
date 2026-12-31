@@ -80,6 +80,14 @@
               "crm:companies.write",
               "crm:activities.read",
               "crm:activities.write",
+              "crm:contacts.read.all",
+              "crm:contacts.write.all",
+              "crm:deals.read.all",
+              "crm:deals.write.all",
+              "crm:companies.read.all",
+              "crm:companies.write.all",
+              "crm:activities.read.all",
+              "crm:activities.write.all",
               "crm:pipelines.write",
               "crm:import.write"
             ]
@@ -96,7 +104,11 @@
               "crm:contacts.read",
               "crm:deals.read",
               "crm:companies.read",
-              "crm:activities.read"
+              "crm:activities.read",
+              "crm:contacts.read.all",
+              "crm:deals.read.all",
+              "crm:companies.read.all",
+              "crm:activities.read.all"
             ]
           }
         }
@@ -295,6 +307,46 @@
         {
           "name": "crm:activities.write",
           "description": "Permiso crm:activities.write",
+          "clientRole": true
+        },
+        {
+          "name": "crm:contacts.read.all",
+          "description": "Permiso crm:contacts.read.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:contacts.write.all",
+          "description": "Permiso crm:contacts.write.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:deals.read.all",
+          "description": "Permiso crm:deals.read.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:deals.write.all",
+          "description": "Permiso crm:deals.write.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:companies.read.all",
+          "description": "Permiso crm:companies.read.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:companies.write.all",
+          "description": "Permiso crm:companies.write.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:activities.read.all",
+          "description": "Permiso crm:activities.read.all",
+          "clientRole": true
+        },
+        {
+          "name": "crm:activities.write.all",
+          "description": "Permiso crm:activities.write.all",
           "clientRole": true
         },
         {

@@ -426,6 +426,90 @@ describe('reenvío seguro', () => {
   });
 });
 
+describe('validación de la respuesta del upstream (response)', () => {
+  const okSchema = {
+    safeParse: (data: unknown) => ({
+      success:
+        typeof data === 'object' &&
+        data !== null &&
+        (data as Record<string, unknown>).ok === true &&
+        typeof (data as Record<string, unknown>).path === 'string',
+    }),
+  };
+  const routesWith = (response: Record<string, unknown>) =>
+    compileRoutes([
+      {
+        method: 'GET',
+        path: '/orders',
+        upstreamPath: '/api/orders',
+        authenticatedOnly: true,
+        response,
+      },
+      {
+        method: 'GET',
+        path: '/download',
+        upstreamPath: '/api/download',
+        authenticatedOnly: true,
+        response,
+      },
+      {
+        method: 'GET',
+        path: '/boom',
+        upstreamPath: '/api/boom',
+        authenticatedOnly: true,
+        response,
+      },
+    ] as never);
+
+  it('esquema válido: reenvía el cuerpo con content-length', async () => {
+    const p = await proxy({ mode: 'none' }, { routes: routesWith({ schema: okSchema }) });
+    const res = await p.call('/orders');
+    expect(res.status).toBe(200);
+    expect(res.json()).toEqual({ ok: true, path: '/api/orders' });
+    expect(res.headers.get('content-length')).toBe(String(res.text.length));
+  });
+
+  it('esquema inválido -> 502 sin filtrar el cuerpo y PROXY_UPSTREAM_ERROR', async () => {
+    const strict = { safeParse: () => ({ success: false }) };
+    const p = await proxy({ mode: 'none' }, { routes: routesWith({ schema: strict }) });
+    const res = await p.call('/orders');
+    expect(res.status).toBe(502);
+    expect(res.text).not.toContain('/api/orders');
+    expect(events.at(-1)).toMatchObject({
+      code: 'PROXY_UPSTREAM_ERROR',
+      detail: { reason: 'upstream-invalid-response' },
+    });
+  });
+
+  it('content-type no JSON -> 502 sin el cuerpo', async () => {
+    const p = await proxy({ mode: 'none' }, { routes: routesWith({ json: true }) });
+    const res = await p.call('/download');
+    expect(res.status).toBe(502);
+    expect(res.text).not.toContain('PDF');
+    expect(events.at(-1)?.detail).toMatchObject({ reason: 'upstream-content-type' });
+  });
+
+  it('respuesta más grande que maxBytes -> 502 sin el cuerpo', async () => {
+    const p = await proxy({ mode: 'none' }, { routes: routesWith({ maxBytes: 5 }) });
+    const res = await p.call('/orders');
+    expect(res.status).toBe(502);
+    expect(res.text).not.toContain('/api/orders');
+    expect(events.at(-1)?.detail).toMatchObject({ reason: 'upstream-response-too-large' });
+  });
+
+  it('los errores del upstream siguen mapeándose igual', async () => {
+    const p = await proxy({ mode: 'none' }, { routes: routesWith({ schema: okSchema }) });
+    const res = await p.call('/boom');
+    expect(res.status).toBe(502);
+    expect(res.text).not.toContain('secrets');
+  });
+
+  it('configuración inválida falla al compilar', () => {
+    expect(() => routesWith({ maxBytes: 0 })).toThrow(/maxBytes/);
+    expect(() => routesWith({ schema: {} })).toThrow(/safeParse/);
+  });
+});
+
 describe('errores del upstream -> RFC 9457 sin filtrar detalles', () => {
   it('500 -> 502 genérico (sin stack ni SQL) y PROXY_UPSTREAM_ERROR', async () => {
     const p = await proxy();

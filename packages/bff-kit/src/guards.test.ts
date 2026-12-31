@@ -2,8 +2,16 @@ import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { describe, expect, it, vi } from 'vitest';
 import { CsrfGuard } from './csrf.guard.js';
-import { PERMISSIONS_KEY, PermissionsGuard, RequirePermissions } from './permissions.guard.js';
-import { SessionGuard } from './session.guard.js';
+import type { AuditEventSink } from './audit/audit-events.js';
+import {
+  ALLOW_ANY_SESSION_KEY,
+  AllowAnySession,
+  PERMISSIONS_KEY,
+  PermissionsGuard,
+  RequirePermissions,
+} from './permissions.guard.js';
+import { SERVICE_TO_SERVICE_KEY } from './service-to-service.js';
+import { IS_PUBLIC, SessionGuard } from './session.guard.js';
 import { type RedisLike, RedisSessionStore } from './session.store.js';
 import { baseSession, contextFor } from './testing.js';
 import type { RequestLike } from './types.js';
@@ -66,11 +74,16 @@ describe('SessionGuard', () => {
 });
 
 describe('PermissionsGuard', () => {
-  function guardWith(requirement: unknown) {
+  function guardWith(
+    requirement: unknown,
+    flags: Record<string, boolean> = {},
+    sink?: AuditEventSink,
+  ) {
+    const metadata: Record<string, unknown> = { [PERMISSIONS_KEY]: requirement, ...flags };
     const reflector = {
-      getAllAndOverride: vi.fn().mockReturnValue(requirement),
+      getAllAndOverride: vi.fn((key: string) => metadata[key]),
     } as unknown as Reflector;
-    return new PermissionsGuard(reflector);
+    return new PermissionsGuard(reflector, sink);
   }
   const withPerms = (permissions: string[]): RequestLike => ({
     method: 'GET',
@@ -78,8 +91,40 @@ describe('PermissionsGuard', () => {
     session: { ...baseSession, permissions: permissions as never, roles: [] },
   });
 
-  it('pasa si no hay requisito', () => {
-    expect(guardWith(undefined).canActivate(contextFor(withPerms([])))).toBe(true);
+  it('deny-by-default: 403 si la ruta no declara permisos ni apertura', () => {
+    const emit = vi.fn();
+    expect(() =>
+      guardWith(undefined, {}, { emit }).canActivate(contextFor(withPerms(['platform:admin']))),
+    ).toThrow(ForbiddenException);
+    expect(emit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        code: 'PERMISSION_DENIED',
+        detail: expect.objectContaining({ reason: 'undeclared' }),
+      }),
+    );
+  });
+  it('@AllowAnySession(): cualquier sesión basta; sin sesión 401', () => {
+    const flags = { [ALLOW_ANY_SESSION_KEY]: true };
+    expect(guardWith(undefined, flags).canActivate(contextFor(withPerms([])))).toBe(true);
+    expect(() =>
+      guardWith(undefined, flags).canActivate(contextFor({ method: 'GET', headers: {} })),
+    ).toThrow(UnauthorizedException);
+  });
+  it('@Public() y @ServiceToService() pasan sin sesión', () => {
+    const anonymous: RequestLike = { method: 'GET', headers: {} };
+    expect(guardWith(undefined, { [IS_PUBLIC]: true }).canActivate(contextFor(anonymous))).toBe(
+      true,
+    );
+    expect(
+      guardWith(undefined, { [SERVICE_TO_SERVICE_KEY]: true }).canActivate(contextFor(anonymous)),
+    ).toBe(true);
+  });
+  it('@AllowAnySession() guarda metadata', () => {
+    class Controller {
+      @AllowAnySession()
+      handler(): void {}
+    }
+    expect(Reflect.getMetadata(ALLOW_ANY_SESSION_KEY, Controller.prototype.handler)).toBe(true);
   });
   it('any / all', () => {
     const requirement = { permissions: ['crm:contacts.read', 'crm:contacts.write'], mode: 'all' };
