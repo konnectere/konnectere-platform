@@ -382,6 +382,14 @@ El token CSRF se envía sólo en métodos distintos de `GET`, `HEAD`, `OPTIONS` 
 
 `KonnectereEvents` se amplía con module augmentation. Ver el ejemplo.
 
+### 5.10 `step-up.ts` (reautenticación reforzada, RFC 9470)
+
+`STEP_UP_REQUIRED` (`'step_up_required'`), `INSUFFICIENT_USER_AUTHENTICATION`, `DEFAULT_STEP_UP_PATH`
+(`/api/auth/v1/step-up`), tipos `StepUpChallenge` (`{ acr, maxAge? }`) y `StepUpRequiredProblem`, y las funciones
+`isStepUpRequired(body)`, `stepUpChallengeOf(problem)` y `stepUpUrl(challenge, { path?, returnTo? })`. `ProblemError`
+expone `stepUp` (desafío o `null`) y `createFetchHttpClient` acepta `onStepUpRequired` (si devuelve `true`, reintenta
+una vez). `Session` suma `acr?` y `authTime?` (epoch en segundos). Ver [step-up.md](step-up.md).
+
 ### Cuándo usarlo
 
 - `defineModule`, `KonnectereModule`, `NavItem`: manifest de cada MFE (shell lo importa en build).
@@ -584,6 +592,15 @@ Ejemplo de `SessionTooLargeError` y de sellado JWT en el apartado de ejemplos.
 | `SERVICE_VERSION_HEADER`             | `'X-Service-Version'`             | Cabecera de versión.                                                                                                                                                                                                                                                                                                                                                                                 | `service-version.middleware.ts:4` |
 | `readPackageVersion(packageJson)`    | `(string \| URL) => string`       | Lee `version` del `package.json`; devuelve `'unknown'` si falla. Usa `readFileSync` (síncrono).                                                                                                                                                                                                                                                                                                      | `:7`                              |
 | `serviceVersionMiddleware(version)`  | `(version: string) => middleware` | Añade `X-Service-Version` a cada respuesta. Es una función, no una clase: se pasa a `consumer.apply(...)`.                                                                                                                                                                                                                                                                                           | `:24`                             |
+
+### 6.6bis Reautenticación reforzada (`strong-auth.ts`)
+
+`@RequireStrongAuth({ acr?, maxAgeSeconds? })` (método o clase) agrega `StrongAuthGuard`, que compara `session.acr` y
+`session.authTime` con lo pedido y, si no alcanzan, lanza `StepUpRequiredException` (`401`, `error: step_up_required`,
+`WWW-Authenticate: Bearer error="insufficient_user_authentication"`). También exporta `acrSatisfies`,
+`strongAuthSettingsFromEnv` (`STEP_UP_ACR`, `STEP_UP_ACR_LEVELS`, `STEP_UP_MAX_AGE_SECONDS`,
+`STEP_UP_CLOCK_SKEW_SECONDS`), `STRONG_AUTH_OPTIONS` y `stepUpWwwAuthenticate`. Sin el decorador no cambia nada. Ver
+[step-up.md](step-up.md).
 
 ### 6.7 Autenticación M2M (`service-auth.guard.ts`)
 

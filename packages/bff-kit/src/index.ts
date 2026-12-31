@@ -8,6 +8,7 @@ export * from './jwt-session.store.js';
 export * from './session.module.js';
 export * from './session.guard.js';
 export * from './permissions.guard.js';
+export * from './strong-auth.js';
 export * from './rate-limit.js';
 export * from './csrf.guard.js';
 export * from './request-id.middleware.js';

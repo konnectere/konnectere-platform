@@ -1,3 +1,10 @@
+## [2.1.0](https://github.com/konnectere/konnectere-platform/compare/v2.0.0...v2.1.0) (2026-12-31)
+
+### Features
+
+* **bff-kit:** opt-in step-up with @RequireStrongAuth and StrongAuthGuard ([d6ece6d](https://github.com/konnectere/konnectere-platform/commit/d6ece6d977dbfd848cdd5ea9b2c70d6ffec35042))
+* **contracts:** step-up challenge type and retry hook in the HTTP client ([acb3d6f](https://github.com/konnectere/konnectere-platform/commit/acb3d6f721fe29a320ca83585e272bd71634db58))
+
 ## [2.0.0](https://github.com/konnectere/konnectere-platform/compare/v1.16.0...v2.0.0) (2026-12-31)
 
 ### ⚠ BREAKING CHANGES
