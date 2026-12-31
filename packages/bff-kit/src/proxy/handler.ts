@@ -17,6 +17,7 @@ import {
   mapUpstreamError,
   pipeResponse,
   readBody,
+  sendValidated,
   serviceKeyValid,
   sha256,
   traceOf,
@@ -134,6 +135,7 @@ class ProxyEngine {
           scope: r.spec.scope ?? null,
           bodyAllowlist: r.spec.bodyAllowlist ?? null,
           bodyPassthrough: r.spec.bodyPassthrough === true,
+          responseValidated: r.spec.response !== undefined,
         })),
       );
       res.writeHead(200, {
@@ -339,7 +341,17 @@ class ProxyEngine {
       call.method === 'GET' || call.method === 'HEAD' || route.spec.idempotent === true;
     const retries = idempotent ? this.limits.retries : 0;
     const result = await this.attemptAll(call, target, body, retries);
-    await pipeResponse(call.res, result, call.trace, this.limits.maxResponseBytes);
+    const check = route.spec.response;
+    if (check) {
+      await sendValidated(call.res, result, call.trace, {
+        json: check.json ?? check.schema !== undefined,
+        maxBytes: check.maxBytes ?? this.limits.maxResponseBytes,
+        ...(check.schema ? { schema: check.schema } : {}),
+        bodyless: call.method === 'HEAD' || result.status === 204 || result.status === 304,
+      });
+    } else {
+      await pipeResponse(call.res, result, call.trace, this.limits.maxResponseBytes);
+    }
     if (mutation) {
       this.emit('PROXY_MUTATION', 'success', call, {
         method: call.method,

@@ -1,5 +1,7 @@
 import type { Permission, PermissionMode } from '@konnectere/konnectere-contracts';
-import { checkBody } from './route-body.js';
+import { checkBody, checkResponse, type ProxyResponseSpec } from './route-body.js';
+
+export type { ProxyResponseSpec, ResponseSchema } from './route-body.js';
 
 export const HTTP_METHODS = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
 export type HttpMethod = (typeof HTTP_METHODS)[number];
@@ -42,6 +44,8 @@ export interface ProxyRouteSpec {
   timeoutMs?: number;
   /** Reintentar aunque no sea GET/HEAD (el upstream garantiza idempotencia). */
   idempotent?: boolean;
+  /** Validación de la respuesta (content-type JSON, tope de tamaño y esquema). */
+  response?: ProxyResponseSpec;
 }
 
 type Segment = { kind: 'lit'; value: string } | { kind: 'param'; name: string } | { kind: 'rest' };
@@ -165,6 +169,7 @@ function compileOne(spec: ProxyRouteSpec, label: string, seen: Set<string>): Com
   const permissions = toList(spec.permission) as readonly string[];
   checkAuthorization(spec, permissions, label);
   checkBody(spec, methods, label);
+  checkResponse(spec, label);
   for (const method of methods) {
     const key = routeKey(method, segments);
     if (seen.has(key)) throw new Error(`${label}: ruta duplicada ${method} ${spec.path}`);

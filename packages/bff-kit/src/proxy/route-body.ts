@@ -26,3 +26,38 @@ export function checkBody(
     );
   }
 }
+
+/** Validador del cuerpo de respuesta: un esquema zod (o cualquier objeto con `safeParse`). */
+export interface ResponseSchema {
+  safeParse(data: unknown): { success: boolean };
+}
+
+/**
+ * Validación opcional de la respuesta 2xx del upstream. Con esto la respuesta se lee entera (hasta `maxBytes`) antes de
+ * reenviarla; si no cumple, el cliente recibe 502 sin ningún byte del cuerpo del upstream.
+ */
+export interface ProxyResponseSpec {
+  /** Exige `Content-Type` JSON (`application/json` o `+json`). Por defecto `true` si hay `schema`. */
+  json?: boolean;
+  /** Tope de bytes de la respuesta de esta ruta (por defecto `limits.maxResponseBytes`). */
+  maxBytes?: number;
+  /** Esquema del cuerpo (solo desde código: no existe en YAML). */
+  schema?: ResponseSchema;
+}
+
+/** Valida `response` de una ruta al compilar. */
+export function checkResponse(spec: ProxyRouteSpec, label: string): void {
+  const response = spec.response;
+  if (response === undefined) return;
+  if (typeof response !== 'object' || response === null)
+    throw new Error(`${label}: response debe ser un objeto`);
+  if (
+    response.maxBytes !== undefined &&
+    (!Number.isInteger(response.maxBytes) || response.maxBytes <= 0)
+  )
+    throw new Error(`${label}: response.maxBytes debe ser un entero positivo`);
+  if (response.json !== undefined && typeof response.json !== 'boolean')
+    throw new Error(`${label}: response.json debe ser true o false`);
+  if (response.schema !== undefined && typeof response.schema.safeParse !== 'function')
+    throw new Error(`${label}: response.schema debe exponer safeParse (zod o compatible)`);
+}
