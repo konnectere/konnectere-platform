@@ -39,7 +39,7 @@ export abstract class SessionStore {
   abstract create(data: NewSession): Promise<SessionHandle>;
   /** Persiste `session` (ya modificada, ej. nuevo `expiresAt` o tokens) bajo el mismo identificador lógico. */
   abstract touch(sid: string, session: StoredSession): Promise<SessionHandle>;
-  /** Invalida la sesión. En `jwt` no hay revocación del lado servidor (el cliente borra la cookie). */
+  /** Invalida la sesión. En `jwt` solo hay revocación del lado servidor si hay Redis (denylist por `jti`). */
   abstract destroy(sid: string): Promise<void>;
   /** Anti session-fixation: invalida `previousSid` (si existe) y crea una sesión con un id nuevo. */
   abstract rotate(previousSid: string | undefined, data: NewSession): Promise<SessionHandle>;

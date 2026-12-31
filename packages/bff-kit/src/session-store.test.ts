@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
+import { REDIS_CLIENT } from './constants.js';
 import { JwtSessionStore, SessionTooLargeError } from './jwt-session.store.js';
 import { sessionOptionsFromEnv, SessionModule } from './session.module.js';
 import { type NewSession, type RedisWritable, RedisSessionStore } from './session.store.js';
@@ -83,7 +84,32 @@ describe('JwtSessionStore', () => {
     expect((await store.get(touched.sid))?.permissions).toEqual(['crm:contacts.write']);
     const rotated = await store.rotate(created.sid, draft());
     expect(rotated.session.sid).not.toBe(created.session.sid);
-    await expect(store.destroy()).resolves.toBeUndefined();
+    // Sin Redis no hay revocación del lado servidor: destroy no falla y el JWE sigue valiendo hasta expiresAt.
+    await expect(store.destroy(touched.sid)).resolves.toBeUndefined();
+    expect(await store.get(touched.sid)).not.toBeNull();
+  });
+  it('con Redis: destroy deniega el jti (todas las copias del JWE) hasta expiresAt', async () => {
+    const redis = new FakeRedis();
+    const data = redis.data;
+    const store = new JwtSessionStore({ jwt: { keys: [k1] } }, redis);
+    const created = await store.create(draft());
+    const touched = await store.touch(created.sid, created.session);
+    await store.destroy(created.sid);
+    const entry = data.get(`knx:sess:deny:${created.session.sid}`);
+    expect(entry?.ttl).toBeGreaterThan(0);
+    expect(entry?.ttl).toBeLessThanOrEqual(3600);
+    expect(await store.get(created.sid)).toBeNull();
+    expect(await store.get(touched.sid)).toBeNull();
+    // Otra sesión no se ve afectada; rotate deniega la anterior.
+    const other = await store.create(draft());
+    expect(await store.get(other.sid)).not.toBeNull();
+    const next = await store.rotate(other.sid, draft());
+    expect(await store.get(other.sid)).toBeNull();
+    expect(await store.get(next.sid)).not.toBeNull();
+    // Basura: no escribe nada.
+    const before = data.size;
+    await store.destroy('basura');
+    expect(data.size).toBe(before);
   });
   it('cifra de verdad: el payload no es legible', async () => {
     const { sid } = await make().create(draft());
@@ -147,6 +173,14 @@ describe('sessionOptionsFromEnv / SessionModule.forRoot', () => {
       SESSION_JWT_MAX_BYTES: '3000',
     });
     expect(opts.jwt).toEqual({ keys: [k], activeKid: 'a', maxBytes: 3000 });
+    expect(opts.redisUrl).toBeUndefined();
+    expect(
+      sessionOptionsFromEnv({
+        SESSION_STRATEGY: 'jwt',
+        SESSION_JWT_KEYS: `${k.kid}:${k.secret}`,
+        REDIS_URL: 'redis://x',
+      }).redisUrl,
+    ).toBe('redis://x');
     expect(() => sessionOptionsFromEnv({ SESSION_STRATEGY: 'x' })).toThrow('inválida');
     expect(() =>
       sessionOptionsFromEnv({ SESSION_STRATEGY: 'jwt', SESSION_JWT_KEYS: 'sinformato' }),
@@ -187,5 +221,12 @@ describe('sessionOptionsFromEnv / SessionModule.forRoot', () => {
     expect(() => SessionModule.forRoot({ strategy: 'jwt' })).toThrow('jwt.keys');
     const mod = SessionModule.forRoot({ strategy: 'jwt', jwt: { keys: [key('a')] } });
     expect(mod.exports).toBeDefined();
+    expect(mod.exports).not.toContain(REDIS_CLIENT);
+    const withDenylist = SessionModule.forRoot({
+      strategy: 'jwt',
+      jwt: { keys: [key('a')] },
+      redis: { get: async () => null },
+    });
+    expect(withDenylist.exports).toContain(REDIS_CLIENT);
   });
 });

@@ -35,6 +35,10 @@ Las rutas del proxy (`ProxyModule`) no cambian: ya exigían `permission` o `auth
 - `@RateLimit({ max, windowMs, key })` + `RateLimitGuard`: límite de tasa por ruta (login, refresh, export, import)
   además del general. Registrá `RateLimitGuard` como `APP_GUARD` antes de `SessionGuard`. Para compartir el cupo
   entre réplicas, proveé `RATE_LIMIT_STORE` con `new RedisRateLimitStore(redis)`.
+- Sesión `jwt` con Redis (`REDIS_URL` además de `SESSION_JWT_KEYS`): `destroy()` (logout) y `rotate()` guardan el
+  `jti` de la sesión en una denylist hasta su vencimiento y `get()` la consulta en todos los BFF. Sin Redis el
+  comportamiento es el de antes (sin revocación del lado servidor). Si un BFF `jwt` ya tenía `REDIS_URL` para otra cosa,
+  ahora también abre la conexión de sesión: todos los BFF deben compartir el mismo Redis y `keyPrefix`.
 - Proxy: `response` por ruta (`{ json, maxBytes, schema }`) valida la respuesta 2xx del upstream (content-type JSON,
   tope de tamaño y esquema zod o compatible con `safeParse`). Si falla, el cliente recibe 502 sin el cuerpo del
   upstream y queda `PROXY_UPSTREAM_ERROR` con el motivo.
