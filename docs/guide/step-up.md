@@ -151,15 +151,18 @@ Parámetros: `acr` (opcional, por defecto `STEP_UP_ACR`), `maxAge` (segundos, op
 
 1. Exige sesión (`401` si no hay) y que sea de un proveedor OIDC (`400` con una sesión local: no hay IdP al que
    pedirle más).
-2. `acr` tiene que estar en `STEP_UP_ACR_LEVELS` y `maxAge` ser un entero razonable (`400` si no).
+2. `acr` tiene que estar en `STEP_UP_ACR_LEVELS` (o ser `STEP_UP_ACR`) y `maxAge` un entero entre 0 y 86400 (`400`
+   si no).
 3. `returnTo` pasa por la misma allowlist que el login (`ALLOWED_RETURN_ORIGINS` o rutas relativas): no hay open
    redirect.
-4. Redirige al authorize del IdP con PKCE, `acr_values=<acr>` y `max_age=<maxAge>` (`prompt=login` cuando no hay
-   `maxAge`, para que el IdP pida credenciales aunque tenga sesión propia). Lo pedido viaja sellado en la cookie de
-   estado del login, junto con el usuario de la sesión.
+4. Redirige al authorize del IdP con PKCE, `acr_values=<acr>` y, si hay antigüedad pedida, `max_age=<maxAge>` (con
+   `max_age` el IdP vuelve a pedir credenciales si su propia sesión es más vieja; sin él, alcanza con que la sesión del
+   IdP ya tenga ese nivel). Lo pedido viaja sellado en la cookie de estado del login, junto con el usuario de la
+   sesión.
 5. En el callback, además de lo de siempre, valida que el `sub` sea el **mismo usuario**, que el `acr` del id_token
-   alcance el pedido y que `auth_time` exista y sea reciente. Si algo falla responde `401` y la sesión anterior queda
-   intacta. Si todo está bien, rota la sesión (id nuevo, anti fijación) con `acr` y `authTime` actualizados.
+   alcance el pedido y, si se pidió antigüedad, que `auth_time` exista y sea reciente. Si algo falla responde `401` y
+   la sesión anterior queda intacta. Si todo está bien, rota la sesión (id nuevo, anti fijación) con `acr` y
+   `authTime` actualizados.
 
 Un IdP que devuelve un `acr` menor que el pedido (por ejemplo, porque el usuario no tiene segundo factor enrolado) no
 eleva la sesión: el callback responde `401` y el BFF va a seguir pidiendo step-up.
