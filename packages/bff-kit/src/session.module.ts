@@ -23,11 +23,14 @@ export type SessionStrategy = 'redis' | 'jwt';
 export interface SessionModuleOptions {
   /** Estrategia de sesión; por defecto `redis`. */
   strategy?: SessionStrategy;
-  /** (redis) URL de Redis (ej. `redis://localhost:6379`). Ignorada si se pasa `redis`. */
+  /**
+   * URL de Redis (ej. `redis://localhost:6379`). Ignorada si se pasa `redis`. Obligatoria en `redis`; opcional en
+   * `jwt`, donde habilita la denylist de sesiones revocadas (logout).
+   */
   redisUrl?: string;
-  /** (redis) Cliente Redis ya creado (tests o configuración avanzada). */
+  /** Cliente Redis ya creado (tests o configuración avanzada). En `jwt`, habilita la denylist. */
   redis?: RedisLike;
-  /** (redis) Prefijo de claves; por defecto `knx:sess:`. Debe coincidir con el de auth-bff. */
+  /** Prefijo de claves (sesiones y denylist `jwt`); por defecto `knx:sess:`. Debe coincidir con el de auth-bff. */
   keyPrefix?: string;
   /** (jwt) Claves de cifrado de la cookie. Deben ser las mismas en auth-bff y en los BFFs de dominio. */
   jwt?: JwtSessionOptions;
@@ -97,6 +100,8 @@ export function sessionOptionsFromEnv(
     });
   return {
     strategy,
+    // Opcional en jwt: con Redis, el logout revoca la sesión en todos los BFF (denylist por jti).
+    ...(env.REDIS_URL ? { redisUrl: env.REDIS_URL } : {}),
     jwt: {
       keys,
       ...(env.SESSION_JWT_ACTIVE_KID ? { activeKid: env.SESSION_JWT_ACTIVE_KID } : {}),
@@ -113,6 +118,12 @@ function serviceKeysFromEnv(env: Record<string, string | undefined>): {
 } {
   return env.SERVICE_API_KEYS ? { serviceKeys: parseServiceApiKeys(env.SERVICE_API_KEYS) } : {};
 }
+
+const redisProvider = (options: SessionModuleOptions): Provider => ({
+  provide: REDIS_CLIENT,
+  useFactory: (): RedisLike =>
+    options.redis ?? new Redis(options.redisUrl as string, { lazyConnect: false }),
+});
 
 const GUARD_PROVIDERS = (options: SessionModuleOptions): Provider[] => [
   { provide: SERVICE_AUTH_OPTIONS, useValue: { keys: options.serviceKeys ?? new Map() } },
@@ -141,14 +152,21 @@ export class SessionModule implements OnApplicationShutdown {
     const strategy = options.strategy ?? 'redis';
     if (strategy === 'jwt') {
       if (!options.jwt) throw new Error('SessionModule.forRoot (jwt) requiere `jwt.keys`');
+      const denylist = Boolean(options.redis ?? options.redisUrl);
       return {
         module: SessionModule,
         providers: [
           { provide: SESSION_OPTIONS, useValue: options },
+          ...(denylist ? [redisProvider(options)] : []),
           { provide: SessionStore, useClass: JwtSessionStore },
           ...GUARD_PROVIDERS(options),
         ],
-        exports: [SESSION_OPTIONS, SessionStore, ...GUARD_EXPORTS],
+        exports: [
+          SESSION_OPTIONS,
+          ...(denylist ? [REDIS_CLIENT] : []),
+          SessionStore,
+          ...GUARD_EXPORTS,
+        ],
       };
     }
     if (!options.redis && !options.redisUrl) {
@@ -158,11 +176,7 @@ export class SessionModule implements OnApplicationShutdown {
       module: SessionModule,
       providers: [
         { provide: SESSION_OPTIONS, useValue: options },
-        {
-          provide: REDIS_CLIENT,
-          useFactory: (): RedisLike =>
-            options.redis ?? new Redis(options.redisUrl as string, { lazyConnect: false }),
-        },
+        redisProvider(options),
         { provide: SessionStore, useClass: RedisSessionStore },
         ...GUARD_PROVIDERS(options),
       ],

@@ -296,14 +296,7 @@ export function pipeResponse(
   maxBytes: number,
 ): Promise<void> {
   return new Promise((resolve) => {
-    const headers: Record<string, string> = {
-      ...SECURITY_HEADERS,
-      'X-Request-Id': trace.requestId,
-    };
-    for (const name of RESPONSE_HEADERS) {
-      const value = headerValue(result.headers[name]);
-      if (value !== undefined) headers[name] = value;
-    }
+    const headers = responseHeaders(result, trace);
     const length = headerValue(result.headers['content-length']);
     if (length !== undefined) headers['content-length'] = length;
     res.writeHead(result.status, headers);
@@ -326,6 +319,93 @@ export function pipeResponse(
       resolve();
     });
   });
+}
+
+function responseHeaders(result: UpstreamResult, trace: Trace): Record<string, string> {
+  const headers: Record<string, string> = {
+    ...SECURITY_HEADERS,
+    'X-Request-Id': trace.requestId,
+  };
+  for (const name of RESPONSE_HEADERS) {
+    const value = headerValue(result.headers[name]);
+    if (value !== undefined) headers[name] = value;
+  }
+  return headers;
+}
+
+async function readUpstream(result: UpstreamResult, maxBytes: number): Promise<Buffer> {
+  const tooBig = (): Reject => new Reject({ status: 502, reason: 'upstream-response-too-large' });
+  if (Number(headerValue(result.headers['content-length']) ?? 0) > maxBytes) {
+    result.stream.destroy();
+    throw tooBig();
+  }
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of result.stream) {
+    size += (chunk as Buffer).length;
+    if (size > maxBytes) {
+      result.stream.destroy();
+      throw tooBig();
+    }
+    chunks.push(chunk as Buffer);
+  }
+  return Buffer.concat(chunks);
+}
+
+export interface ResponseCheck {
+  json: boolean;
+  maxBytes: number;
+  schema?: { safeParse(data: unknown): { success: boolean } };
+  /** HEAD/204/304: no hay cuerpo que validar. */
+  bodyless: boolean;
+}
+
+function schemaAccepts(schema: NonNullable<ResponseCheck['schema']>, body: Buffer): boolean {
+  let data: unknown;
+  try {
+    data = JSON.parse(body.toString('utf8'));
+  } catch {
+    throw new Reject({ status: 502, reason: 'upstream-invalid-json' });
+  }
+  try {
+    return schema.safeParse(data).success;
+  } catch {
+    return false;
+  }
+}
+
+/** Motivo de rechazo de la respuesta, o `undefined` si cumple. */
+function responseProblem(
+  result: UpstreamResult,
+  body: Buffer,
+  check: ResponseCheck,
+): string | undefined {
+  if (check.bodyless) return undefined;
+  if (body.length === 0) return check.schema ? 'upstream-invalid-response' : undefined;
+  const contentType = headerValue(result.headers['content-type']) ?? '';
+  if (check.json && !JSON_CONTENT_TYPE.test(contentType)) return 'upstream-content-type';
+  if (check.schema && !schemaAccepts(check.schema, body)) return 'upstream-invalid-response';
+  return undefined;
+}
+
+/**
+ * Lee la respuesta entera (hasta `maxBytes`), valida content-type JSON y esquema, y recién entonces la reenvía. Ante
+ * cualquier falla lanza `Reject` 502 sin escribir nada: el cuerpo del upstream nunca llega al cliente.
+ */
+export async function sendValidated(
+  res: ServerResponse,
+  result: UpstreamResult,
+  trace: Trace,
+  check: ResponseCheck,
+): Promise<void> {
+  const body = await readUpstream(result, check.maxBytes);
+  const problem = responseProblem(result, body, check);
+  if (problem) throw new Reject({ status: 502, reason: problem });
+  res.writeHead(result.status, {
+    ...responseHeaders(result, trace),
+    'content-length': String(body.length),
+  });
+  res.end(body);
 }
 
 /** Solo los campos del cuerpo declarados en `auditFields`, truncados; nunca el cuerpo completo. */
