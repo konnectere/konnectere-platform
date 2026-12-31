@@ -1,3 +1,20 @@
+## [2.0.0-next.1](https://github.com/konnectere/konnectere-platform/compare/v1.16.0...v2.0.0-next.1) (2026-12-31)
+
+### ⚠ BREAKING CHANGES
+
+* **bff-kit:** routes behind PermissionsGuard without
+  @RequirePermissions now return 403. Annotate the routes that only need
+  a session with @AllowAnySession(); see packages/bff-kit/README.md
+  ("Migración a 2.0.0").
+
+### Features
+
+* **bff-kit:** deny routes without declared permissions by default ([4858c22](https://github.com/konnectere/konnectere-platform/commit/4858c22dc93110dcd362746efba000c160c2a924))
+* **bff-kit:** optional upstream response validation in proxy routes ([6feb654](https://github.com/konnectere/konnectere-platform/commit/6feb6542ba36801eb92b2dd3ee76b7fa94cd240c))
+* **bff-kit:** per-route rate limit with @RateLimit and RateLimitGuard ([aa539c9](https://github.com/konnectere/konnectere-platform/commit/aa539c9106e9635fcd3756e2dd0aefb4e360349b))
+* **bff-kit:** revoke jwt sessions through a Redis jti denylist ([1594c39](https://github.com/konnectere/konnectere-platform/commit/1594c39268181faca555306ecadca2fa781f4bf3))
+* **compose:** crm global-scope permissions in the dev realm ([051b4c6](https://github.com/konnectere/konnectere-platform/commit/051b4c6d8a3bf331753079ae12e80b6fb482a2c1))
+
 ## [2.0.0-beta.1](https://github.com/konnectere/konnectere-platform/compare/v1.16.0...v2.0.0-beta.1) (2026-12-31)
 
 ### ⚠ BREAKING CHANGES
