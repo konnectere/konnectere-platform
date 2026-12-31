@@ -28,6 +28,7 @@ Los paquetes se publican como `@konnectere/konnectere-*` y se consumen con el al
 | [e2e-kit.md](e2e-kit.md)                                 | Kit de e2e con Playwright: config, fixtures de sesión sin IdP, page object del shell, mocks, a11y; cómo adoptarlo.                                            |
 | [sistema-nuevo-en-un-dia.md](sistema-nuevo-en-un-dia.md) | Recorrido por horas con `acme`: wizard, marca, login, BFF proxy, CRUD, verificador M2M, local, allinone, e2e, CI, `knx:config` y checklist OWASP.             |
 | [observabilidad.md](observabilidad.md)                   | OpenTelemetry opcional (`TelemetryModule` de bff-kit), perfil `observability` de compose, contrato `traceparent` del navegador.                               |
+| [step-up.md](step-up.md)                                 | Reautenticación reforzada: `@RequireStrongAuth` de bff-kit, `401 step_up_required` (RFC 9470), helpers de contracts y la ruta de step-up del auth-bff.        |
 
 ## Convenciones de la guía
 

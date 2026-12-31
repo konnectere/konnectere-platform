@@ -17,6 +17,10 @@ export interface Session {
   permissions: Permission[];
   /** Epoch en milisegundos en que expira la sesión. */
   expiresAt: number;
+  /** Nivel de autenticación (`acr` del id_token) del último login o step-up; ausente si el IdP no lo informa. */
+  acr?: string;
+  /** Epoch en **segundos** de la última autenticación del usuario (`auth_time` del id_token). */
+  authTime?: number;
 }
 
 export interface SessionReader {

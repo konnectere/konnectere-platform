@@ -1,4 +1,5 @@
 import { ProblemError, problemFromResponse } from './problem.js';
+import type { StepUpChallenge } from './step-up.js';
 
 export interface RequestOptions {
   headers?: Record<string, string>;
@@ -25,6 +26,12 @@ export interface FetchHttpClientOptions {
   getCsrfToken?: () => string | undefined;
   /** Genera el X-Request-Id (por defecto, `crypto.randomUUID`). */
   requestId?: () => string;
+  /**
+   * Se llama ante un `401 step_up_required` (reautenticación reforzada). Si devuelve `true` (el usuario ya hizo el
+   * step-up, p. ej. en un popup), el request se reintenta **una** vez. Si devuelve `false`, o no hay handler, se lanza
+   * el `ProblemError` (con `error.stepUp`). Para el flujo por redirección: `location.assign(stepUpUrl(challenge, ...))`.
+   */
+  onStepUpRequired?: (challenge: StepUpChallenge) => boolean | Promise<boolean>;
 }
 
 /** Nombre por defecto de la cookie CSRF (`COOKIE_PREFIX=knx`). El real sale de `csrfCookieName()`. */
@@ -118,6 +125,24 @@ function buildUrl(base: string, path: string, query: RequestOptions['query']): s
   return qs ? `${joined}?${qs}` : joined;
 }
 
+/**
+ * Ejecuta el request; ante `401 step_up_required` consulta `onStepUpRequired` y, si devuelve `true`, reintenta una sola
+ * vez (si vuelve a pedir step-up se informa, sin bucles). Lanza `ProblemError` ante cualquier respuesta no 2xx.
+ */
+async function fetchWithStepUp(
+  run: () => Promise<Response>,
+  onStepUpRequired: FetchHttpClientOptions['onStepUpRequired'],
+): Promise<Response> {
+  const response = await run();
+  if (response.ok) return response;
+  const error = new ProblemError(await problemFromResponse(response));
+  const challenge = error.stepUp;
+  if (!challenge || !onStepUpRequired || !(await onStepUpRequired(challenge))) throw error;
+  const retried = await run();
+  if (!retried.ok) throw new ProblemError(await problemFromResponse(retried));
+  return retried;
+}
+
 /** Implementación de referencia basada en fetch: cookies de sesión, CSRF double-submit y X-Request-Id. */
 export function createFetchHttpClient(options: FetchHttpClientOptions): HttpClient {
   const baseUrl = options.baseUrl ?? (options.moduleId ? `/api/${options.moduleId}/v1` : undefined);
@@ -146,8 +171,8 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): HttpClie
     if (body !== undefined) init.body = JSON.stringify(body);
     if (opts?.signal) init.signal = opts.signal;
 
-    const response = await doFetch(buildUrl(baseUrl as string, path, opts?.query), init);
-    if (!response.ok) throw new ProblemError(await problemFromResponse(response));
+    const url = buildUrl(baseUrl as string, path, opts?.query);
+    const response = await fetchWithStepUp(() => doFetch(url, init), options.onStepUpRequired);
     if (response.status === 204) return undefined as T;
     const text = await response.text();
     if (!text) return undefined as T;

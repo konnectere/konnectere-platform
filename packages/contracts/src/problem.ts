@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isStepUpRequired, type StepUpChallenge, stepUpChallengeOf } from './step-up.js';
 
 /** Problem Details (RFC 9457). Se admiten extensiones arbitrarias. */
 export const problemDetailsSchema = z.looseObject({
@@ -31,6 +32,11 @@ export class ProblemError extends Error {
 
   get status(): number {
     return this.problem.status;
+  }
+
+  /** Desafío de step-up si la respuesta fue `401 step_up_required`; si no, `null`. */
+  get stepUp(): StepUpChallenge | null {
+    return isStepUpRequired(this.problem) ? stepUpChallengeOf(this.problem) : null;
   }
 }
 

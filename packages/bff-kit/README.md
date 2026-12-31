@@ -42,3 +42,52 @@ Las rutas del proxy (`ProxyModule`) no cambian: ya exigían `permission` o `auth
 - Proxy: `response` por ruta (`{ json, maxBytes, schema }`) valida la respuesta 2xx del upstream (content-type JSON,
   tope de tamaño y esquema zod o compatible con `safeParse`). Si falla, el cliente recibe 502 sin el cuerpo del
   upstream y queda `PROXY_UPSTREAM_ERROR` con el motivo.
+
+## Reautenticación reforzada (step-up)
+
+Algunas operaciones son delicadas aunque el usuario ya tenga sesión: cambiar roles o permisos, exportar datos,
+revocar sesiones de otros. Para esas, la sesión normal no alcanza: el BFF le pide al usuario que **vuelva a
+demostrar quién es**, con un factor más fuerte (por ejemplo, contraseña más segundo factor) o simplemente de nuevo si
+su último login fue hace mucho. Eso es el step-up (RFC 9470).
+
+Es **opcional y por ruta**: una ruta sin `@RequireStrongAuth()` se comporta exactamente igual que antes.
+
+```ts
+import { RequirePermissions, RequireStrongAuth } from '@konnectere/bff-kit';
+
+@Put(':id/permissions')
+@RequirePermissions('admin:roles.write')
+@RequireStrongAuth({ maxAgeSeconds: 300 }) // acr por defecto (STEP_UP_ACR) y login de hace 5 minutos como máximo
+replacePermissions() {}
+
+@Get('export')
+@RequirePermissions('crm:contacts.export')
+@RequireStrongAuth({ acr: 'urn:guardian:acr:3', maxAgeSeconds: null }) // solo nivel, sin importar la antigüedad
+exportContacts() {}
+```
+
+`StrongAuthGuard` (lo agrega el decorador) compara `session.acr` y `session.authTime` con lo pedido. Necesita la
+sesión ya cargada: `SessionGuard` global (`APP_GUARD`) o en el controlador. Si no alcanza responde:
+
+```http
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer error="insufficient_user_authentication", error_description="...", acr_values="urn:guardian:acr:2", max_age="300"
+Content-Type: application/problem+json
+
+{ "status": 401, "title": "No autenticado", "error": "step_up_required", "acr": "urn:guardian:acr:2", "maxAge": 300, ... }
+```
+
+El front lo reconoce con `isStepUpRequired(body)` o `problemError.stepUp` de contracts, lleva al usuario a
+`stepUpUrl(challenge, { returnTo })` (`GET /api/auth/v1/step-up` del auth-bff) y, al volver, reintenta. Con
+`createFetchHttpClient({ onStepUpRequired })` el reintento es automático si el handler devuelve `true`.
+
+| Variable                     | Por defecto                                                | Uso                                                           |
+| ---------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
+| `STEP_UP_ACR`                | `urn:guardian:acr:2`                                       | `acr` exigido cuando la ruta no indica uno.                   |
+| `STEP_UP_ACR_LEVELS`         | `urn:guardian:acr:1,urn:guardian:acr:2,urn:guardian:acr:3` | Niveles de menor a mayor: un `acr` más alto también cumple.   |
+| `STEP_UP_MAX_AGE_SECONDS`    | `900`                                                      | Antigüedad máxima del login por defecto; `none` la desactiva. |
+| `STEP_UP_CLOCK_SKEW_SECONDS` | `30`                                                       | Tolerancia de reloj con el IdP.                               |
+
+Un `acr` que no está en `STEP_UP_ACR_LEVELS` solo cumple por igualdad exacta. Los valores inválidos frenan el
+arranque. Para fijar la configuración sin entorno, proveé `STRONG_AUTH_OPTIONS`. Las mismas variables las lee el
+auth-bff para validar lo que devuelve el IdP. Guía completa: [`docs/guide/step-up.md`](../../docs/guide/step-up.md).
