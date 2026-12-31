@@ -523,6 +523,7 @@ describe('PERMISSION_DENIED desde PermissionsGuard', () => {
           resource: 'DELETE /api/crm/v1/contacts/1',
           required: 'crm:contacts.write',
           mode: 'any',
+          reason: 'missing-permission',
         },
       }),
     );
